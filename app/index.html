@@ -21,6 +21,8 @@
         <button class="nav-link active" data-page="home"><span>⌂</span> Overview</button>
         <button class="nav-link" data-page="learn"><span>▤</span> Learning path</button>
         <button class="nav-link" data-page="python"><span>Py</span> Python centre</button>
+        <button class="nav-link" data-page="web"><span>⌘</span> Web development</button>
+        <button class="nav-link" data-page="security"><span>◇</span> Security basics</button>
         <button class="nav-link" data-page="notes"><span>✎</span> My notes</button>
         <button class="nav-link" data-page="projects"><span>▣</span> Projects</button>
         <button class="nav-link" data-page="lab"><span>⌘</span> Safe lab</button>
@@ -52,7 +54,7 @@
 
         <div class="section-heading"><div><span class="eyebrow">YOUR SPACE</span><h2>Workspace overview</h2></div><span class="muted">Saved on this device</span></div>
         <div class="stats-grid">
-          <article class="stat-card"><span class="stat-icon">▤</span><span class="stat-label">Learning topics</span><strong>05</strong><small>Start with the basics</small></article>
+          <article class="stat-card"><span class="stat-icon">▤</span><span class="stat-label">Learning topics</span><strong>08</strong><small>Python, web and security</small></article>
           <article class="stat-card"><span class="stat-icon">✎</span><span class="stat-label">Your notes</span><strong id="note-count">0</strong><small>Stored on this device</small></article>
           <article class="stat-card"><span class="stat-icon">▣</span><span class="stat-label">Projects</span><strong>03</strong><small>Ideas to build</small></article>
         </div>
@@ -142,6 +144,30 @@ if age &gt;= 18:
           </div>
           <p id="python-quiz-feedback" class="quiz-feedback" aria-live="polite">Choose an answer to check your understanding.</p>
         </article>
+      </section>
+
+      <section class="page" id="page-web">
+        <div class="page-intro"><span class="eyebrow">BUILD FOR THE WEB</span><h2>Web Development Centre</h2><p>Learn the three building blocks of websites. Each example displays a sample result; it does not publish a website.</p></div>
+        <div class="python-lesson-grid">
+          <article class="python-lesson-card"><span class="tag">HTML · Lesson 01</span><h3>Page structure</h3><p>HTML gives a page its meaning and structure.</p><pre><code>&lt;h1&gt;Hello, world!&lt;/h1&gt;
+&lt;p&gt;My first page.&lt;/p&gt;</code></pre><button class="primary-button lesson-output-button" data-output="Hello, world!&#10;My first page.">Show example</button><pre class="python-output">Example output appears here.</pre></article>
+          <article class="python-lesson-card"><span class="tag">CSS · Lesson 02</span><h3>Style a page</h3><p>CSS controls colours, spacing and layout.</p><pre><code>p {
+  color: green;
+  font-size: 18px;
+}</code></pre><button class="primary-button lesson-output-button" data-output="The paragraph would appear green at 18px.">Explain style</button><pre class="python-output">Example explanation appears here.</pre></article>
+          <article class="python-lesson-card"><span class="tag">JavaScript · Lesson 03</span><h3>Make it interactive</h3><p>JavaScript responds to actions and changes page content.</p><pre><code>const message = "Welcome!";
+console.log(message);</code></pre><button class="primary-button lesson-output-button" data-output="Welcome!">Run example</button><pre class="python-output">Example output appears here.</pre></article>
+        </div>
+      </section>
+      <section class="page" id="page-security">
+        <div class="page-intro"><span class="eyebrow">DEFENSIVE KNOWLEDGE</span><h2>Cybersecurity Basics</h2><p>Understand core security concepts and practice only in systems you own or have permission to test.</p></div>
+        <div class="lesson-list">
+          <article class="lesson-item"><span class="lesson-number">01</span><div><b>Networking foundations</b><p>Learn IP addresses, ports, DNS, HTTP and HTTPS. A port identifies a service endpoint on a device.</p><span class="tag">Core concept</span></div></article>
+          <article class="lesson-item"><span class="lesson-number">02</span><div><b>Authentication and passwords</b><p>Use unique passwords, a password manager and multi-factor authentication. Never store plain-text passwords.</p><span class="tag">Account safety</span></div></article>
+          <article class="lesson-item"><span class="lesson-number">03</span><div><b>Web security basics</b><p>Understand input validation, access control, HTTPS, security headers and safe error handling.</p><span class="tag">Defensive development</span></div></article>
+          <article class="lesson-item"><span class="lesson-number">04</span><div><b>Responsible testing</b><p>Define permission and scope before testing. Use localhost, intentionally vulnerable training environments and isolated virtual labs.</p><span class="tag">Ethics and safety</span></div></article>
+        </div>
+        <div class="notice"><strong>Practice boundary</strong><p>Do not test public IP addresses, networks, accounts or devices without explicit authorization. This learning section does not perform scans or attacks.</p></div>
       </section>
       <footer class="app-footer"><span>© Mamun Cyber Lab</span><span>Made for learning · Stay curious, stay ethical</span></footer>
     </main>
