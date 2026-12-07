@@ -223,6 +223,7 @@ function startPythonWorker() {
   try {
     pythonWorker = new Worker("./python-worker.js");
   } catch (error) {
+    pythonRunButton.disabled = false;
     setPythonStatus("This browser could not start the Python worker: " + error.message, "error");
     return;
   }
