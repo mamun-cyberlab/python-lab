@@ -1,0 +1,18 @@
+{
+  "name": "Mamun Cyber Lab",
+  "short_name": "Cyber Lab",
+  "description": "A personal workspace for programming and safe cybersecurity learning.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#08111f",
+  "theme_color": "#08111f",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
