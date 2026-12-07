@@ -204,7 +204,7 @@ const pythonRunButton = document.getElementById("python-run-button");
 const pythonStopButton = document.getElementById("python-stop-button");
 const pythonOutput = document.getElementById("python-live-output");
 const pythonStatus = document.getElementById("python-runtime-status");
-const pythonExample = 'name = "Mamun"\\nprint("Hello,", name)\\n\\nfor number in range(1, 4):\\n    print("Number:", number)';
+const pythonExample = 'name = "Mamun"\nprint("Hello,", name)\n\nfor number in range(1, 4):\n    print("Number:", number)';
 let pythonWorker = null;
 let pythonReady = false;
 let pythonBusy = false;
@@ -239,7 +239,7 @@ function startPythonWorker() {
       }
     } else if (data.type === "output") {
       const prefix = data.stream === "stderr" ? "[stderr] " : "";
-      pythonOutput.textContent += (pythonOutput.textContent ? "\\n" : "") + prefix + data.text;
+      pythonOutput.textContent += (pythonOutput.textContent ? "\n" : "") + prefix + data.text;
     } else if (data.type === "finished") {
       clearTimeout(pythonTimeout);
       pythonBusy = false;
@@ -252,7 +252,7 @@ function startPythonWorker() {
       pythonBusy = false;
       pythonRunButton.disabled = false;
       pythonStopButton.disabled = true;
-      pythonOutput.textContent += (pythonOutput.textContent ? "\\n" : "") + "Error: " + data.message;
+      pythonOutput.textContent += (pythonOutput.textContent ? "\n" : "") + "Error: " + data.message;
       if (data.type === "init-error") {
         pythonReady = false;
         pythonWorker.terminate();
@@ -290,7 +290,7 @@ function executePython(code) {
     pythonBusy = false;
     pythonRunButton.disabled = false;
     pythonStopButton.disabled = true;
-    pythonOutput.textContent += (pythonOutput.textContent ? "\\n" : "") + "Stopped: execution exceeded 15 seconds. Press Run to reload Python and try shorter code.";
+    pythonOutput.textContent += (pythonOutput.textContent ? "\n" : "") + "Stopped: execution exceeded 15 seconds. Press Run to reload Python and try shorter code.";
     setPythonStatus("Execution time limit reached. Python will reload on the next run.", "error");
   }, 15000);
   pythonWorker.postMessage({ type: "run", code });
@@ -305,7 +305,7 @@ function stopPython() {
   pendingPythonCode = null;
   pythonRunButton.disabled = false;
   pythonStopButton.disabled = true;
-  pythonOutput.textContent += (pythonOutput.textContent ? "\\n" : "") + "Execution stopped.";
+  pythonOutput.textContent += (pythonOutput.textContent ? "\n" : "") + "Execution stopped.";
   setPythonStatus("Stopped. Press Run to reload the Python runtime.", "info");
 }
 
