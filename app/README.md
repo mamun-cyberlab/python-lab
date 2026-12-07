@@ -41,4 +41,4 @@ Notes, custom projects, and learning progress are stored in browser localStorage
 
 ## Safety
 
-Use the learning material and any future lab tools only on devices and systems you own or have explicit permission to test.
+Use the learning material and any future lab tools only on devices and systems you own or have explicit permission to test. Do not run code copied from unknown sources, and never paste passwords, private keys or other secrets into the Python editor.
