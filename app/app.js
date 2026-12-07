@@ -1,5 +1,5 @@
-const pages = ["home", "learn", "python", "notes", "projects", "lab"];
-const headingNames = { home: "Overview", learn: "Learning path", python: "Python Learning Centre", notes: "My notes", projects: "Projects", lab: "Safe lab" };
+const pages = ["home", "learn", "python", "web", "security", "notes", "projects", "lab"];
+const headingNames = { home: "Overview", learn: "Learning path", python: "Python Learning Centre", web: "Web Development Centre", security: "Cybersecurity Basics", notes: "My notes", projects: "Projects", lab: "Safe lab" };
 const pageHeading = document.getElementById("page-heading");
 
 function showPage(name) {
@@ -110,3 +110,39 @@ document.querySelectorAll(".quiz-option").forEach((button) => {
     feedback.classList.toggle("correct", correct);
   });
 });
+
+
+// Learning progress is stored locally in this browser.
+const progressKey = "mamunCyberLabCompletedLessons";
+function getCompletedLessons() {
+  try {
+    const value = JSON.parse(localStorage.getItem(progressKey) || "[]");
+    return Array.isArray(value) ? value : [];
+  } catch {
+    return [];
+  }
+}
+function updateLearningProgress() {
+  const total = document.querySelectorAll("[data-lesson-id]").length;
+  const completed = getCompletedLessons();
+  document.querySelectorAll("[data-lesson-id]").forEach((button) => {
+    const done = completed.includes(button.dataset.lessonId);
+    button.textContent = done ? "Completed ✓" : "Mark complete";
+    button.classList.toggle("lesson-done", done);
+    button.setAttribute("aria-pressed", String(done));
+  });
+  const count = document.getElementById("learning-progress-count");
+  const bar = document.getElementById("learning-progress-bar");
+  if (count) count.textContent = completed.length + " of " + total + " lessons completed";
+  if (bar) bar.style.width = (total ? Math.round(completed.length / total * 100) : 0) + "%";
+}
+document.querySelectorAll("[data-lesson-id]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const id = button.dataset.lessonId;
+    const completed = getCompletedLessons();
+    const next = completed.includes(id) ? completed.filter((item) => item !== id) : [...completed, id];
+    localStorage.setItem(progressKey, JSON.stringify(next));
+    updateLearningProgress();
+  });
+});
+updateLearningProgress();
