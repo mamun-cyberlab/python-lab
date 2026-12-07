@@ -21,6 +21,7 @@
         <button class="nav-link active" data-page="home"><span>⌂</span> Overview</button>
         <button class="nav-link" data-page="learn"><span>▤</span> Learning path</button>
         <button class="nav-link" data-page="python"><span>Py</span> Python centre</button>
+        <button class="nav-link" data-page="python-lab"><span>▶</span> Python practice lab</button>
         <button class="nav-link" data-page="web"><span>⌘</span> Web development</button>
         <button class="nav-link" data-page="security"><span>◇</span> Security basics</button>
         <button class="nav-link" data-page="notes"><span>✎</span> My notes</button>
@@ -145,6 +146,29 @@ if age &gt;= 18:
           </div>
           <p id="python-quiz-feedback" class="quiz-feedback" aria-live="polite">Choose an answer to check your understanding.</p>
         </article>
+      </section>
+
+      <section class="page" id="page-python-lab">
+        <div class="page-intro"><span class="eyebrow">WRITE • RUN • LEARN</span><h2>Python Practice Lab</h2><p>Write Python code and run it in this browser. The Python interpreter runs locally on your device, not on a Mamun Cyber Lab server.</p></div>
+        <div class="python-runtime-status" id="python-runtime-status" role="status" aria-live="polite">Loading Python runtime… An internet connection is needed for the first runtime download.</div>
+        <article class="python-editor-card">
+          <div class="python-editor-heading"><div><span class="tag">Python 3 · Pyodide</span><h3>Your code</h3></div><span class="muted">Maximum 10,000 characters</span></div>
+          <label class="sr-only" for="python-code">Python code editor</label>
+          <textarea id="python-code" class="python-code-editor" rows="12" maxlength="10000" spellcheck="false" autocapitalize="off">name = "Mamun"
+print("Hello,", name)
+
+for number in range(1, 4):
+    print("Number:", number)</textarea>
+          <div class="python-editor-actions">
+            <button class="primary-button" id="python-run-button" type="button" disabled>▶ Run Python</button>
+            <button class="secondary-button" id="python-stop-button" type="button" disabled>Stop</button>
+            <button class="secondary-button" id="python-clear-button" type="button">Clear output</button>
+            <button class="secondary-button" id="python-reset-button" type="button">Reset example</button>
+          </div>
+          <h3 class="python-output-title">Output</h3>
+          <pre class="python-live-output" id="python-live-output" aria-live="polite">Python output will appear here.</pre>
+        </article>
+        <div class="notice"><strong>Important safety and privacy notes</strong><p>Python code runs inside a browser worker on this device. It is not uploaded to our server. Do not paste passwords, private keys or personal secrets. This browser environment is not a full operating-system terminal: file, network and system access are limited. Very long or infinite loops can be stopped with the Stop button.</p></div>
       </section>
 
       <section class="page" id="page-web">
