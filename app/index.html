@@ -20,6 +20,7 @@
       <nav class="main-nav" aria-label="Main navigation">
         <button class="nav-link active" data-page="home"><span>⌂</span> Overview</button>
         <button class="nav-link" data-page="learn"><span>▤</span> Learning path</button>
+        <button class="nav-link" data-page="python"><span>Py</span> Python centre</button>
         <button class="nav-link" data-page="notes"><span>✎</span> My notes</button>
         <button class="nav-link" data-page="projects"><span>▣</span> Projects</button>
         <button class="nav-link" data-page="lab"><span>⌘</span> Safe lab</button>
@@ -101,6 +102,47 @@
         </div>
       </section>
 
+
+      <section class="page" id="page-python">
+        <div class="page-intro"><span class="eyebrow">BEGINNER PRACTICE</span><h2>Python Learning Centre</h2><p>Learn one small idea at a time. Read the example, reveal its output, then check your understanding.</p></div>
+        <div class="python-lesson-grid">
+          <article class="python-lesson-card">
+            <span class="tag">Lesson 01</span><h3>Display text with print()</h3>
+            <p><code>print()</code> tells Python to display information.</p>
+            <pre><code>print("Hello, Mamun!")</code></pre>
+            <button class="primary-button lesson-output-button" data-output="Hello, Mamun!">Run example</button>
+            <pre class="python-output" id="python-output-1" aria-live="polite">Output will appear here.</pre>
+          </article>
+          <article class="python-lesson-card">
+            <span class="tag">Lesson 02</span><h3>Store a value in a variable</h3>
+            <p>A variable is a named place to keep a value.</p>
+            <pre><code>name = "Mamun"
+age = 25
+print(name)
+print(age)</code></pre>
+            <button class="primary-button lesson-output-button" data-output="Mamun&#10;25">Run example</button>
+            <pre class="python-output" id="python-output-2" aria-live="polite">Output will appear here.</pre>
+          </article>
+          <article class="python-lesson-card">
+            <span class="tag">Lesson 03</span><h3>Make a decision with if</h3>
+            <p>Python checks a condition. If it is true, the indented code runs.</p>
+            <pre><code>age = 25
+if age &gt;= 18:
+    print("Eligible")</code></pre>
+            <button class="primary-button lesson-output-button" data-output="Eligible">Run example</button>
+            <pre class="python-output" id="python-output-3" aria-live="polite">Output will appear here.</pre>
+          </article>
+        </div>
+        <article class="python-quiz">
+          <span class="eyebrow">QUICK CHECK</span><h3>What does <code>age = 25</code> mean?</h3>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="false">Compare age with 25</button>
+            <button class="quiz-option" data-correct="true">Store the value 25 in a variable named age</button>
+            <button class="quiz-option" data-correct="false">Print the number 25</button>
+          </div>
+          <p id="python-quiz-feedback" class="quiz-feedback" aria-live="polite">Choose an answer to check your understanding.</p>
+        </article>
+      </section>
       <footer class="app-footer"><span>© Mamun Cyber Lab</span><span>Made for learning · Stay curious, stay ethical</span></footer>
     </main>
   </div>
