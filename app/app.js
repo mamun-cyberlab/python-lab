@@ -1,5 +1,5 @@
-const pages = ["home", "learn", "notes", "projects", "lab"];
-const headingNames = { home: "Overview", learn: "Learning path", notes: "My notes", projects: "Projects", lab: "Safe lab" };
+const pages = ["home", "learn", "python", "notes", "projects", "lab"];
+const headingNames = { home: "Overview", learn: "Learning path", python: "Python Learning Centre", notes: "My notes", projects: "Projects", lab: "Safe lab" };
 const pageHeading = document.getElementById("page-heading");
 
 function showPage(name) {
@@ -91,3 +91,22 @@ installButton.addEventListener("click", async () => {
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch((error) => console.error("Offline setup failed:", error)));
 }
+
+// Python Learning Centre: these examples display their expected teaching output.
+// They do not execute arbitrary code entered by a visitor.
+document.querySelectorAll(".lesson-output-button").forEach((button) => {
+  button.addEventListener("click", () => {
+    const output = button.nextElementSibling;
+    output.textContent = button.dataset.output;
+  });
+});
+document.querySelectorAll(".quiz-option").forEach((button) => {
+  button.addEventListener("click", () => {
+    const feedback = document.getElementById("python-quiz-feedback");
+    const correct = button.dataset.correct === "true";
+    feedback.textContent = correct
+      ? "Correct! age is the variable name, and 25 is the value stored in it."
+      : "Not quite. The = symbol assigns a value. Try another answer.";
+    feedback.classList.toggle("correct", correct);
+  });
+});
