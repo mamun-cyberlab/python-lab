@@ -13,7 +13,7 @@ function showPage(name) {
 document.querySelectorAll("[data-page]").forEach((button) => button.addEventListener("click", () => showPage(button.dataset.page)));
 document.querySelectorAll("[data-go]").forEach((button) => button.addEventListener("click", () => showPage(button.dataset.go)));
 document.getElementById("menu-toggle").addEventListener("click", () => document.getElementById("sidebar").classList.toggle("open"));
-showPage(location.hash.slice(1) || "home");
+
 
 const storageKey = "mamunCyberLabNotes";
 function readNotes() {
@@ -334,3 +334,6 @@ if (pythonCode && pythonRunButton) {
     pythonCode.focus();
   });
 }
+
+// Show the initial page only after all page and Python-lab state is initialized.
+showPage(location.hash.slice(1) || "home");
