@@ -5,7 +5,7 @@ A lightweight, responsive Progressive Web App for personal programming and defen
 ## Current features
 
 - Dashboard with navigation for Overview, Learning Path, Python Centre, Web Development, Cybersecurity Basics, Notes, Projects, and Safe Lab.
-- Beginner Python examples and a knowledge-check quiz. The example buttons display expected teaching output; they do not execute arbitrary Python code.
+- Beginner Python lessons and a knowledge-check quiz.\n- Interactive Python Practice Lab powered by Pyodide in a browser Web Worker. Python code runs locally in the browser, not on an application server. The runtime is downloaded from jsDelivr on first use and needs an internet connection to initialize.
 - HTML, CSS, and JavaScript sample lessons.
 - Defensive cybersecurity fundamentals and responsible-testing guidance.
 - Notes with add/delete actions.
@@ -35,7 +35,7 @@ Notes, custom projects, and learning progress are stored in browser localStorage
 ## Current limitations
 
 - No user accounts, authentication, cloud database, or cross-device sync.
-- No real Python runtime or arbitrary code execution.
+- The Python runtime is browser-based, not a full operating-system terminal. It has limited access to files, system commands and networking. A 15-second execution limit helps stop runaway code.\n- The Pyodide runtime is downloaded from a third-party CDN when first opened; the app shell can work offline after caching, but a fresh Python runtime load may still need internet. Browser caching may retain the runtime, but offline availability is not guaranteed.
 - No network scanning, exploit tools, or remote testing features.
 - Offline availability depends on a successful first load and service-worker installation; browser storage and cache can be cleared by the browser.
 
