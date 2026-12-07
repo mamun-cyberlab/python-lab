@@ -1,5 +1,5 @@
-const pages = ["home", "learn", "python", "web", "security", "notes", "projects", "lab"];
-const headingNames = { home: "Overview", learn: "Learning path", python: "Python Learning Centre", web: "Web Development Centre", security: "Cybersecurity Basics", notes: "My notes", projects: "Projects", lab: "Safe lab" };
+const pages = ["home", "learn", "python", "python-lab", "web", "security", "notes", "projects", "lab"];
+const headingNames = { home: "Overview", learn: "Learning path", python: "Python Learning Centre", "python-lab": "Python Practice Lab", web: "Web Development Centre", security: "Cybersecurity Basics", notes: "My notes", projects: "Projects", lab: "Safe lab" };
 const pageHeading = document.getElementById("page-heading");
 
 function showPage(name) {
@@ -195,3 +195,142 @@ if (projectForm) {
   });
 }
 renderProjects();
+
+
+// Interactive Python practice lab powered by Pyodide in a Web Worker.
+// Code runs locally in this browser; it is not sent to an application server.
+const pythonCode = document.getElementById("python-code");
+const pythonRunButton = document.getElementById("python-run-button");
+const pythonStopButton = document.getElementById("python-stop-button");
+const pythonOutput = document.getElementById("python-live-output");
+const pythonStatus = document.getElementById("python-runtime-status");
+const pythonExample = 'name = "Mamun"\\nprint("Hello,", name)\\n\\nfor number in range(1, 4):\\n    print("Number:", number)';
+let pythonWorker = null;
+let pythonReady = false;
+let pythonBusy = false;
+let pythonTimeout = null;
+let pendingPythonCode = null;
+
+function setPythonStatus(message, state) {
+  if (!pythonStatus) return;
+  pythonStatus.textContent = message;
+  pythonStatus.dataset.state = state || "info";
+}
+
+function startPythonWorker() {
+  if (pythonWorker) return;
+  setPythonStatus("Loading Python 3 runtime… Keep this page open. The first download needs internet.", "loading");
+  try {
+    pythonWorker = new Worker("./python-worker.js");
+  } catch (error) {
+    setPythonStatus("This browser could not start the Python worker: " + error.message, "error");
+    return;
+  }
+  pythonWorker.onmessage = (event) => {
+    const data = event.data || {};
+    if (data.type === "ready") {
+      pythonReady = true;
+      setPythonStatus("Python is ready. Your code runs locally in this browser.", "ready");
+      pythonRunButton.disabled = false;
+      if (pendingPythonCode !== null) {
+        const code = pendingPythonCode;
+        pendingPythonCode = null;
+        executePython(code);
+      }
+    } else if (data.type === "output") {
+      const prefix = data.stream === "stderr" ? "[stderr] " : "";
+      pythonOutput.textContent += (pythonOutput.textContent ? "\\n" : "") + prefix + data.text;
+    } else if (data.type === "finished") {
+      clearTimeout(pythonTimeout);
+      pythonBusy = false;
+      pythonRunButton.disabled = false;
+      pythonStopButton.disabled = true;
+      if (!pythonOutput.textContent.trim()) pythonOutput.textContent = "(No output. Try adding a print() statement.)";
+      setPythonStatus("Finished. Python is ready for another run.", "ready");
+    } else if (data.type === "runtime-error" || data.type === "init-error") {
+      clearTimeout(pythonTimeout);
+      pythonBusy = false;
+      pythonRunButton.disabled = false;
+      pythonStopButton.disabled = true;
+      pythonOutput.textContent += (pythonOutput.textContent ? "\\n" : "") + "Error: " + data.message;
+      if (data.type === "init-error") {
+        pythonReady = false;
+        pythonWorker.terminate();
+        pythonWorker = null;
+        setPythonStatus("Python could not load. Check your internet connection, then press Run to retry.", "error");
+      } else {
+        setPythonStatus("The code finished with an error. You can edit it and run again.", "error");
+      }
+    }
+  };
+  pythonWorker.onerror = (event) => {
+    clearTimeout(pythonTimeout);
+    pythonReady = false;
+    pythonBusy = false;
+    pythonWorker?.terminate();
+    pythonWorker = null;
+    pythonRunButton.disabled = false;
+    pythonStopButton.disabled = true;
+    setPythonStatus("Python worker error: " + (event.message || "unknown error"), "error");
+  };
+}
+
+function executePython(code) {
+  if (!pythonWorker || !pythonReady || pythonBusy) return;
+  pythonBusy = true;
+  pythonRunButton.disabled = true;
+  pythonStopButton.disabled = false;
+  pythonOutput.textContent = "";
+  setPythonStatus("Running your Python code…", "running");
+  pythonTimeout = setTimeout(() => {
+    if (!pythonBusy) return;
+    pythonWorker?.terminate();
+    pythonWorker = null;
+    pythonReady = false;
+    pythonBusy = false;
+    pythonRunButton.disabled = false;
+    pythonStopButton.disabled = true;
+    pythonOutput.textContent += (pythonOutput.textContent ? "\\n" : "") + "Stopped: execution exceeded 15 seconds. Press Run to reload Python and try shorter code.";
+    setPythonStatus("Execution time limit reached. Python will reload on the next run.", "error");
+  }, 15000);
+  pythonWorker.postMessage({ type: "run", code });
+}
+
+function stopPython() {
+  if (pythonTimeout) clearTimeout(pythonTimeout);
+  pythonWorker?.terminate();
+  pythonWorker = null;
+  pythonReady = false;
+  pythonBusy = false;
+  pendingPythonCode = null;
+  pythonRunButton.disabled = false;
+  pythonStopButton.disabled = true;
+  pythonOutput.textContent += (pythonOutput.textContent ? "\\n" : "") + "Execution stopped.";
+  setPythonStatus("Stopped. Press Run to reload the Python runtime.", "info");
+}
+
+if (pythonCode && pythonRunButton) {
+  pythonRunButton.addEventListener("click", () => {
+    const code = pythonCode.value;
+    if (!code.trim()) {
+      pythonOutput.textContent = "Write some Python code first.";
+      return;
+    }
+    if (!pythonWorker || (!pythonReady && !pythonBusy)) {
+      pendingPythonCode = code;
+      pythonRunButton.disabled = true;
+      startPythonWorker();
+      return;
+    }
+    executePython(code);
+  });
+  pythonStopButton.addEventListener("click", stopPython);
+  document.getElementById("python-clear-button").addEventListener("click", () => {
+    pythonOutput.textContent = "Output cleared.";
+  });
+  document.getElementById("python-reset-button").addEventListener("click", () => {
+    pythonCode.value = pythonExample;
+    pythonOutput.textContent = "Example restored. Press Run Python.";
+    pythonCode.focus();
+  });
+}
