@@ -69,12 +69,13 @@
 
       <section class="page" id="page-learn">
         <div class="page-intro"><span class="eyebrow">YOUR ROADMAP</span><h2>Learning path</h2><p>Follow the topics in order. Practice in your own workspace and keep notes as you go.</p></div>
+        <div class="progress-panel"><div class="progress-copy"><strong id="learning-progress-count">0 lessons completed</strong><span>Progress saved on this device</span></div><div class="progress-track"><span id="learning-progress-bar"></span></div></div>
         <div class="lesson-list">
-          <article class="lesson-item"><span class="lesson-number">01</span><div><b>Python foundations</b><p>print(), variables, data types, operators, if/else and loops.</p><span class="tag">Beginner</span></div><span class="lesson-state">Start here</span></article>
-          <article class="lesson-item"><span class="lesson-number">02</span><div><b>HTML structure & forms</b><p>Elements, attributes, inputs, labels and accessible forms.</p><span class="tag">Beginner</span></div><span class="lesson-state">Next</span></article>
-          <article class="lesson-item"><span class="lesson-number">03</span><div><b>CSS & responsive design</b><p>Colors, spacing, layout, mobile-first design and accessibility.</p><span class="tag">Beginner</span></div><span class="lesson-state">Planned</span></article>
-          <article class="lesson-item"><span class="lesson-number">04</span><div><b>JavaScript basics</b><p>Variables, functions, events, arrays and browser storage.</p><span class="tag">Beginner</span></div><span class="lesson-state">Planned</span></article>
-          <article class="lesson-item"><span class="lesson-number">05</span><div><b>Cybersecurity fundamentals</b><p>Networking, HTTP, authentication, safe testing and defense.</p><span class="tag">Foundations</span></div><span class="lesson-state">Planned</span></article>
+          <article class="lesson-item"><span class="lesson-number">01</span><div><b>Python foundations</b><p>print(), variables, data types, operators, if/else and loops.</p><span class="tag">Beginner</span></div><button class="lesson-complete" data-lesson-id="python-basics" aria-pressed="false">Mark complete</button></article>
+          <article class="lesson-item"><span class="lesson-number">02</span><div><b>HTML structure & forms</b><p>Elements, attributes, inputs, labels and accessible forms.</p><span class="tag">Beginner</span></div><button class="lesson-complete" data-lesson-id="html-forms" aria-pressed="false">Mark complete</button></article>
+          <article class="lesson-item"><span class="lesson-number">03</span><div><b>CSS & responsive design</b><p>Colors, spacing, layout, mobile-first design and accessibility.</p><span class="tag">Beginner</span></div><button class="lesson-complete" data-lesson-id="css-layout" aria-pressed="false">Mark complete</button></article>
+          <article class="lesson-item"><span class="lesson-number">04</span><div><b>JavaScript basics</b><p>Variables, functions, events, arrays and browser storage.</p><span class="tag">Beginner</span></div><button class="lesson-complete" data-lesson-id="javascript-basics" aria-pressed="false">Mark complete</button></article>
+          <article class="lesson-item"><span class="lesson-number">05</span><div><b>Cybersecurity fundamentals</b><p>Networking, HTTP, authentication, safe testing and defense.</p><span class="tag">Foundations</span></div><button class="lesson-complete" data-lesson-id="security-networking" aria-pressed="false">Mark complete</button></article>
         </div>
       </section>
 
@@ -87,7 +88,7 @@
 
       <section class="page" id="page-projects">
         <div class="page-intro"><span class="eyebrow">BUILD SOMETHING REAL</span><h2>Projects</h2><p>Small projects help turn lessons into practical skills.</p></div>
-        <div class="project-grid">
+        <form class="project-form" id="project-form"><label for="project-title">New project name</label><input id="project-title" maxlength="80" placeholder="e.g. Python calculator" required><label for="project-description">Project description</label><textarea id="project-description" rows="3" maxlength="1000" placeholder="What do you want to build?" required></textarea><button class="primary-button" type="submit">Add project ＋</button></form><div id="custom-projects" class="project-grid"></div><div class="project-grid">
           <article class="project-card"><span class="project-symbol">01</span><h3>Personal login UI</h3><p>Build a responsive login and signup interface. A visual exercise only until a secure backend is added.</p><span class="tag">HTML • CSS</span></article>
           <article class="project-card"><span class="project-symbol">02</span><h3>Python practice book</h3><p>Collect beginner exercises for variables, decisions, loops and functions.</p><span class="tag">Python</span></article>
           <article class="project-card"><span class="project-symbol">03</span><h3>Local security lab</h3><p>Document defensive tests against services you own or have permission to test.</p><span class="tag">Cybersecurity</span></article>
