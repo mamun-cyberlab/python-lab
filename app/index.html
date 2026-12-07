@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <meta name="description" content="Mamun Cyber Lab — a personal space to learn programming and practice cybersecurity safely.">
+  <title>Mamun Cyber Lab</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="Mamun Cyber Lab home">
+        <span class="brand-mark">M<span>CL</span></span>
+        <span><strong>Mamun Cyber Lab</strong><small>PERSONAL WORKSPACE</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="home"><span>⌂</span> Overview</button>
+        <button class="nav-link" data-page="learn"><span>▤</span> Learning path</button>
+        <button class="nav-link" data-page="notes"><span>✎</span> My notes</button>
+        <button class="nav-link" data-page="projects"><span>▣</span> Projects</button>
+        <button class="nav-link" data-page="lab"><span>⌘</span> Safe lab</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="offline-indicator"><i></i><span id="connection-status">Checking connection…</span></div>
+        <p>Learn • Build • Practice safely</p>
+        <small>Version 0.1.0</small>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menu-toggle" aria-label="Toggle menu">☰</button>
+        <div><span class="eyebrow">YOUR PERSONAL WORKSPACE</span><h1 id="page-heading">Overview</h1></div>
+        <button class="install-button" id="install-button" hidden>＋ Install app</button>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="welcome-panel">
+          <div>
+            <span class="eyebrow">WELCOME BACK</span>
+            <h2>Build your skills.<br><em>One step at a time.</em></h2>
+            <p>A personal space for Python, web development and ethical cybersecurity practice.</p>
+            <button class="primary-button" data-go="learn">Continue learning <span>→</span></button>
+          </div>
+          <div class="welcome-art" aria-hidden="true"><div class="orb"></div><div class="terminal-card"><div class="terminal-dots">● ● ●</div><code><b>mamun@cyberlab</b>:~$<br>learn --today<br><span>✓ workspace ready</span><br><i>_</i></code></div></div>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">YOUR SPACE</span><h2>Workspace overview</h2></div><span class="muted">Saved on this device</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">▤</span><span class="stat-label">Learning topics</span><strong>05</strong><small>Start with the basics</small></article>
+          <article class="stat-card"><span class="stat-icon">✎</span><span class="stat-label">Your notes</span><strong id="note-count">0</strong><small>Stored on this device</small></article>
+          <article class="stat-card"><span class="stat-icon">▣</span><span class="stat-label">Projects</span><strong>03</strong><small>Ideas to build</small></article>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h2>Learning modules</h2></div></div>
+        <div class="module-grid">
+          <button class="module-card" data-go="learn"><span class="module-icon green">Py</span><span><b>Python foundations</b><small>Variables, conditions and loops</small></span><span class="arrow">↗</span></button>
+          <button class="module-card" data-go="learn"><span class="module-icon blue">H</span><span><b>HTML & CSS</b><small>Build pages and forms</small></span><span class="arrow">↗</span></button>
+          <button class="module-card" data-go="learn"><span class="module-icon purple">JS</span><span><b>JavaScript</b><small>Make pages interactive</small></span><span class="arrow">↗</span></button>
+        </div>
+      </section>
+
+      <section class="page" id="page-learn">
+        <div class="page-intro"><span class="eyebrow">YOUR ROADMAP</span><h2>Learning path</h2><p>Follow the topics in order. Practice in your own workspace and keep notes as you go.</p></div>
+        <div class="lesson-list">
+          <article class="lesson-item"><span class="lesson-number">01</span><div><b>Python foundations</b><p>print(), variables, data types, operators, if/else and loops.</p><span class="tag">Beginner</span></div><span class="lesson-state">Start here</span></article>
+          <article class="lesson-item"><span class="lesson-number">02</span><div><b>HTML structure & forms</b><p>Elements, attributes, inputs, labels and accessible forms.</p><span class="tag">Beginner</span></div><span class="lesson-state">Next</span></article>
+          <article class="lesson-item"><span class="lesson-number">03</span><div><b>CSS & responsive design</b><p>Colors, spacing, layout, mobile-first design and accessibility.</p><span class="tag">Beginner</span></div><span class="lesson-state">Planned</span></article>
+          <article class="lesson-item"><span class="lesson-number">04</span><div><b>JavaScript basics</b><p>Variables, functions, events, arrays and browser storage.</p><span class="tag">Beginner</span></div><span class="lesson-state">Planned</span></article>
+          <article class="lesson-item"><span class="lesson-number">05</span><div><b>Cybersecurity fundamentals</b><p>Networking, HTTP, authentication, safe testing and defense.</p><span class="tag">Foundations</span></div><span class="lesson-state">Planned</span></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-notes">
+        <div class="page-intro"><span class="eyebrow">YOUR KNOWLEDGE BASE</span><h2>My notes</h2><p>Write down what you learn. Notes stay in this browser on this device.</p></div>
+        <form class="note-form" id="note-form"><label for="note-title">Note title</label><input id="note-title" maxlength="80" placeholder="e.g. What is a Python variable?" required><label for="note-body">Your note</label><textarea id="note-body" rows="5" maxlength="5000" placeholder="Write your explanation or code reminder…" required></textarea><button class="primary-button" type="submit">Save note <span>＋</span></button></form>
+        <div class="section-heading"><div><span class="eyebrow">PERSONAL NOTES</span><h2>Saved notes</h2></div></div>
+        <div id="notes-list" class="notes-list"><p class="empty-state">No notes yet. Create your first note above.</p></div>
+      </section>
+
+      <section class="page" id="page-projects">
+        <div class="page-intro"><span class="eyebrow">BUILD SOMETHING REAL</span><h2>Projects</h2><p>Small projects help turn lessons into practical skills.</p></div>
+        <div class="project-grid">
+          <article class="project-card"><span class="project-symbol">01</span><h3>Personal login UI</h3><p>Build a responsive login and signup interface. A visual exercise only until a secure backend is added.</p><span class="tag">HTML • CSS</span></article>
+          <article class="project-card"><span class="project-symbol">02</span><h3>Python practice book</h3><p>Collect beginner exercises for variables, decisions, loops and functions.</p><span class="tag">Python</span></article>
+          <article class="project-card"><span class="project-symbol">03</span><h3>Local security lab</h3><p>Document defensive tests against services you own or have permission to test.</p><span class="tag">Cybersecurity</span></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-lab">
+        <div class="page-intro"><span class="eyebrow">PRACTICE RESPONSIBLY</span><h2>Safe lab</h2><p>Use isolated local environments and systems you own or are explicitly authorized to test.</p></div>
+        <div class="notice"><strong>Safety rule</strong><p>Do not scan, access or test other people's devices, accounts or networks without clear permission.</p></div>
+        <div class="lab-grid">
+          <article class="lab-card"><span class="lab-icon">⌁</span><h3>Local HTTP lab</h3><p>Study HTTP responses, HTTPS, security headers and authentication on localhost.</p><span class="tag">Defensive practice</span></article>
+          <article class="lab-card"><span class="lab-icon">⌘</span><h3>Terminal basics</h3><p>Learn safe file navigation, Python commands and Git version control.</p><span class="tag">Command line</span></article>
+          <article class="lab-card"><span class="lab-icon">▤</span><h3>Security checklist</h3><p>Check updates, strong unique passwords, MFA, backups and least privilege.</p><span class="tag">Good habits</span></article>
+        </div>
+      </section>
+
+      <footer class="app-footer"><span>© Mamun Cyber Lab</span><span>Made for learning · Stay curious, stay ethical</span></footer>
+    </main>
+  </div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
