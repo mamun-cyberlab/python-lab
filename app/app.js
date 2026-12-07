@@ -146,3 +146,52 @@ document.querySelectorAll("[data-lesson-id]").forEach((button) => {
   });
 });
 updateLearningProgress();
+
+
+// Personal project list: stored only in this browser, not synced to other devices.
+const projectStorageKey = "mamunCyberLabProjects";
+function readProjects() {
+  try {
+    const items = JSON.parse(localStorage.getItem(projectStorageKey) || "[]");
+    return Array.isArray(items) ? items : [];
+  } catch {
+    return [];
+  }
+}
+function renderProjects() {
+  const container = document.getElementById("custom-projects");
+  if (!container) return;
+  container.replaceChildren();
+  readProjects().forEach((project) => {
+    const card = document.createElement("article");
+    card.className = "project-card";
+    const title = document.createElement("h3");
+    title.textContent = project.title;
+    const description = document.createElement("p");
+    description.textContent = project.description;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "delete-note";
+    remove.textContent = "Delete project";
+    remove.addEventListener("click", () => {
+      localStorage.setItem(projectStorageKey, JSON.stringify(readProjects().filter((item) => item.id !== project.id)));
+      renderProjects();
+    });
+    card.append(title, description, remove);
+    container.append(card);
+  });
+}
+const projectForm = document.getElementById("project-form");
+if (projectForm) {
+  projectForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const title = document.getElementById("project-title");
+    const description = document.getElementById("project-description");
+    const projects = readProjects();
+    projects.unshift({ id: Date.now().toString(), title: title.value.trim(), description: description.value.trim() });
+    localStorage.setItem(projectStorageKey, JSON.stringify(projects));
+    projectForm.reset();
+    renderProjects();
+  });
+}
+renderProjects();
