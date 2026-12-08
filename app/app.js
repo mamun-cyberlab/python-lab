@@ -361,9 +361,9 @@ const webJsCode = document.getElementById("web-js-code");
 const webPreviewFrame = document.getElementById("web-preview-frame");
 const webLabStatus = document.getElementById("web-lab-status");
 const webExample = {
-  html: '<main class="card">\\n  <h1 id="greeting">Hello, Mamun!</h1>\\n  <p>This is my first live webpage.</p>\\n  <button id="welcome-button">Click me</button>\\n</main>',
-  css: 'body {\\n  font-family: Arial, sans-serif;\\n  background: #eef4ff;\\n  padding: 30px;\\n}\\n.card {\\n  max-width: 420px;\\n  margin: auto;\\n  padding: 24px;\\n  border-radius: 14px;\\n  background: white;\\n  color: #18304f;\\n}\\nbutton { padding: 10px 16px; cursor: pointer; }',
-  js: 'document\\n  .getElementById("welcome-button")\\n  .addEventListener("click", () => {\\n    document.getElementById("greeting").textContent =\\n      "You did it, Mamun!";\\n  });'
+  html: '<main class="card">\n  <h1 id="greeting">Hello, Mamun!</h1>\n  <p>This is my first live webpage.</p>\n  <button id="welcome-button">Click me</button>\n</main>',
+  css: 'body {\n  font-family: Arial, sans-serif;\n  background: #eef4ff;\n  padding: 30px;\n}\n.card {\n  max-width: 420px;\n  margin: auto;\n  padding: 24px;\n  border-radius: 14px;\n  background: white;\n  color: #18304f;\n}\nbutton { padding: 10px 16px; cursor: pointer; }',
+  js: 'document\n  .getElementById("welcome-button")\n  .addEventListener("click", () => {\n    document.getElementById("greeting").textContent =\n      "You did it, Mamun!";\n  });'
 };
 function runWebPreview() {
   if (!webHtmlCode || !webPreviewFrame) return;
