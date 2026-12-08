@@ -23,6 +23,7 @@
         <button class="nav-link" data-page="python"><span>Py</span> Python centre</button>
         <button class="nav-link" data-page="python-lab"><span>▶</span> Python practice lab</button>
         <button class="nav-link" data-page="web"><span>⌘</span> Web development</button>
+        <button class="nav-link" data-page="web-lab"><span>⌁</span> Web development lab</button>
         <button class="nav-link" data-page="security"><span>◇</span> Security basics</button>
         <button class="nav-link" data-page="notes"><span>✎</span> My notes</button>
         <button class="nav-link" data-page="projects"><span>▣</span> Projects</button>
@@ -184,6 +185,48 @@ for number in range(1, 4):
 console.log(message);</code></pre><button class="primary-button lesson-output-button" data-output="Welcome!">Run example</button><pre class="python-output">Example output appears here.</pre></article>
         </div>
       </section>
+      <section class="page" id="page-web-lab">
+        <div class="page-intro"><span class="eyebrow">CREATE • PREVIEW • LEARN</span><h2>Web Development Lab</h2><p>Write HTML, CSS and JavaScript, then preview your page. Your code runs in an isolated preview frame in this browser.</p></div>
+        <div class="web-lab-toolbar">
+          <button class="primary-button" id="web-run-button" type="button">▶ Run preview</button>
+          <button class="secondary-button" id="web-reset-button" type="button">Reset example</button>
+          <button class="secondary-button" id="web-clear-button" type="button">Clear all</button>
+          <span id="web-lab-status" class="muted" role="status" aria-live="polite">Ready. Edit the code and run preview.</span>
+        </div>
+        <div class="web-editor-grid">
+          <article class="web-editor-card"><label for="web-html-code"><span class="tag">HTML</span> Page structure</label><textarea id="web-html-code" class="web-code-editor" rows="10" spellcheck="false" autocapitalize="off">&lt;main class="card"&gt;
+  &lt;h1 id="greeting"&gt;Hello, Mamun!&lt;/h1&gt;
+  &lt;p&gt;This is my first live webpage.&lt;/p&gt;
+  &lt;button id="welcome-button"&gt;Click me&lt;/button&gt;
+&lt;/main&gt;</textarea></article>
+          <article class="web-editor-card"><label for="web-css-code"><span class="tag">CSS</span> Page design</label><textarea id="web-css-code" class="web-code-editor" rows="10" spellcheck="false" autocapitalize="off">body {
+  font-family: Arial, sans-serif;
+  background: #eef4ff;
+  padding: 30px;
+}
+.card {
+  max-width: 420px;
+  margin: auto;
+  padding: 24px;
+  border-radius: 14px;
+  background: white;
+  color: #18304f;
+}
+button { padding: 10px 16px; cursor: pointer; }</textarea></article>
+          <article class="web-editor-card"><label for="web-js-code"><span class="tag">JavaScript</span> Page interaction</label><textarea id="web-js-code" class="web-code-editor" rows="10" spellcheck="false" autocapitalize="off">document
+  .getElementById("welcome-button")
+  .addEventListener("click", () => {
+    document.getElementById("greeting").textContent =
+      "You did it, Mamun!";
+  });</textarea></article>
+        </div>
+        <article class="web-preview-card">
+          <div class="web-preview-heading"><h3>Live preview</h3><span class="muted">Runs inside an isolated frame</span></div>
+          <iframe id="web-preview-frame" title="Your webpage preview" sandbox="allow-scripts" referrerpolicy="no-referrer" srcdoc="<!doctype html><html><body style='font-family:Arial;padding:24px;color:#334'>Your preview will appear here.</body></html>"></iframe>
+        </article>
+        <div class="notice"><strong>Safe preview</strong><p>The preview is isolated from the main app. Do not paste passwords, private keys or sensitive information into your code. This is a learning preview, not a public hosting service.</p></div>
+      </section>
+
       <section class="page" id="page-security">
         <div class="page-intro"><span class="eyebrow">DEFENSIVE KNOWLEDGE</span><h2>Cybersecurity Basics</h2><p>Understand core security concepts and practice only in systems you own or have permission to test.</p></div>
         <div class="lesson-list">
