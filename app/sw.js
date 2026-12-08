@@ -1,4 +1,4 @@
-const CACHE_NAME = "mamun-cyber-lab-v5";
+const CACHE_NAME = "mamun-cyber-lab-v6";
 const APP_FILES = [
   "./",
   "./index.html",
