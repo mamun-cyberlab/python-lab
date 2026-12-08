@@ -368,9 +368,9 @@ const webExample = {
 function runWebPreview() {
   if (!webHtmlCode || !webPreviewFrame) return;
   const html = webHtmlCode.value;
-  const css = webCssCode.value.replace(/<\\/style/gi, "<\\\\/style");
-  const js = webJsCode.value.replace(/<\\/script/gi, "<\\\\/script");
-  const documentText = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>' + css + '</style></head><body>' + html + '<script>' + js + '<\\/script></body></html>';
+  const css = webCssCode.value.replace(/<\/style/gi, "<\\/style");
+  const js = webJsCode.value.replace(/<\/script/gi, "<\\/script");
+  const documentText = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>' + css + '</style></head><body>' + html + '<script>' + js + '</script></body></html>';
   webPreviewFrame.srcdoc = documentText;
   webLabStatus.textContent = "Preview updated. Try clicking the button in your preview.";
 }
