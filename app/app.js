@@ -1,5 +1,5 @@
-const pages = ["home", "learn", "python", "python-lab", "web", "security", "notes", "projects", "lab"];
-const headingNames = { home: "Overview", learn: "Learning path", python: "Python Learning Centre", "python-lab": "Python Practice Lab", web: "Web Development Centre", security: "Cybersecurity Basics", notes: "My notes", projects: "Projects", lab: "Safe lab" };
+const pages = ["home", "learn", "python", "python-lab", "web", "web-lab", "security", "notes", "projects", "lab"];
+const headingNames = { home: "Overview", learn: "Learning path", python: "Python Learning Centre", "python-lab": "Python Practice Lab", web: "Web Development Centre", "web-lab": "Web Development Lab", security: "Cybersecurity Basics", notes: "My notes", projects: "Projects", lab: "Safe lab" };
 const pageHeading = document.getElementById("page-heading");
 
 function showPage(name) {
@@ -351,6 +351,45 @@ if (pythonCode && pythonRunButton) {
     pythonOutput.textContent = "Example restored. Press Run Python.";
     pythonCode.focus();
   });
+}
+
+// Web Development Lab: build a preview in a sandboxed iframe.
+// The preview can run its own scripts but cannot access the parent app.
+const webHtmlCode = document.getElementById("web-html-code");
+const webCssCode = document.getElementById("web-css-code");
+const webJsCode = document.getElementById("web-js-code");
+const webPreviewFrame = document.getElementById("web-preview-frame");
+const webLabStatus = document.getElementById("web-lab-status");
+const webExample = {
+  html: '<main class="card">\\n  <h1 id="greeting">Hello, Mamun!</h1>\\n  <p>This is my first live webpage.</p>\\n  <button id="welcome-button">Click me</button>\\n</main>',
+  css: 'body {\\n  font-family: Arial, sans-serif;\\n  background: #eef4ff;\\n  padding: 30px;\\n}\\n.card {\\n  max-width: 420px;\\n  margin: auto;\\n  padding: 24px;\\n  border-radius: 14px;\\n  background: white;\\n  color: #18304f;\\n}\\nbutton { padding: 10px 16px; cursor: pointer; }',
+  js: 'document\\n  .getElementById("welcome-button")\\n  .addEventListener("click", () => {\\n    document.getElementById("greeting").textContent =\\n      "You did it, Mamun!";\\n  });'
+};
+function runWebPreview() {
+  if (!webHtmlCode || !webPreviewFrame) return;
+  const html = webHtmlCode.value;
+  const css = webCssCode.value.replace(/<\\/style/gi, "<\\\\/style");
+  const js = webJsCode.value.replace(/<\\/script/gi, "<\\\\/script");
+  const documentText = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>' + css + '</style></head><body>' + html + '<script>' + js + '<\\/script></body></html>';
+  webPreviewFrame.srcdoc = documentText;
+  webLabStatus.textContent = "Preview updated. Try clicking the button in your preview.";
+}
+if (webHtmlCode && webPreviewFrame) {
+  document.getElementById("web-run-button").addEventListener("click", runWebPreview);
+  document.getElementById("web-reset-button").addEventListener("click", () => {
+    webHtmlCode.value = webExample.html;
+    webCssCode.value = webExample.css;
+    webJsCode.value = webExample.js;
+    runWebPreview();
+  });
+  document.getElementById("web-clear-button").addEventListener("click", () => {
+    webHtmlCode.value = "";
+    webCssCode.value = "";
+    webJsCode.value = "";
+    webPreviewFrame.srcdoc = "<!doctype html><html><body></body></html>";
+    webLabStatus.textContent = "Editors cleared.";
+  });
+  runWebPreview();
 }
 
 // Show the initial page only after all page and Python-lab state is initialized.
