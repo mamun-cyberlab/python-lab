@@ -209,6 +209,7 @@ let pythonWorker = null;
 let pythonReady = false;
 let pythonBusy = false;
 let pythonTimeout = null;
+let pythonLoadTimeout = null;
 let pendingPythonCode = null;
 
 function setPythonStatus(message, state) {
@@ -222,6 +223,16 @@ function startPythonWorker() {
   setPythonStatus("Loading Python 3 runtime… Keep this page open. The first download needs internet.", "loading");
   try {
     pythonWorker = new Worker("./python-worker.js");
+    // Prevent a blocked or stalled CDN download from leaving the Run button disabled forever.
+    pythonLoadTimeout = setTimeout(() => {
+      if (pythonReady || !pythonWorker) return;
+      pythonWorker.terminate();
+      pythonWorker = null;
+      pendingPythonCode = null;
+      pythonRunButton.disabled = false;
+      pythonStopButton.disabled = true;
+      setPythonStatus("Python download timed out. Check your internet connection and try Run again.", "error");
+    }, 45000);
   } catch (error) {
     pythonRunButton.disabled = false;
     setPythonStatus("This browser could not start the Python worker: " + error.message, "error");
@@ -230,6 +241,8 @@ function startPythonWorker() {
   pythonWorker.onmessage = (event) => {
     const data = event.data || {};
     if (data.type === "ready") {
+      clearTimeout(pythonLoadTimeout);
+      pythonLoadTimeout = null;
       pythonReady = true;
       setPythonStatus("Python is ready. Your code runs locally in this browser.", "ready");
       pythonRunButton.disabled = false;
@@ -249,6 +262,8 @@ function startPythonWorker() {
       if (!pythonOutput.textContent.trim()) pythonOutput.textContent = "(No output. Try adding a print() statement.)";
       setPythonStatus("Finished. Python is ready for another run.", "ready");
     } else if (data.type === "runtime-error" || data.type === "init-error") {
+      clearTimeout(pythonLoadTimeout);
+      pythonLoadTimeout = null;
       clearTimeout(pythonTimeout);
       pythonBusy = false;
       pythonRunButton.disabled = false;
@@ -265,6 +280,8 @@ function startPythonWorker() {
     }
   };
   pythonWorker.onerror = (event) => {
+    clearTimeout(pythonLoadTimeout);
+    pythonLoadTimeout = null;
     clearTimeout(pythonTimeout);
     pythonReady = false;
     pythonBusy = false;
