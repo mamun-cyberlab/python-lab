@@ -9,6 +9,7 @@ A lightweight, responsive Progressive Web App for personal programming and defen
 - HTML, CSS, and JavaScript sample lessons.
 - Defensive cybersecurity fundamentals and responsible-testing guidance.
 - Notes with add/delete actions.
+- Downloadable JSON backup and validated restore for notes, projects and lesson progress.
 - Personal project list with add/delete actions.
 - Lesson completion tracking.
 - Responsive desktop and mobile layout.
