@@ -236,7 +236,7 @@ if (backupExportButton) {
     document.body.append(link);
     link.click();
     link.remove();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     setBackupStatus("Backup downloaded. Store it somewhere private and safe.");
   });
 }
