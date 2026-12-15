@@ -197,6 +197,102 @@ if (projectForm) {
 renderProjects();
 
 
+// Export and restore local workspace data. No data is uploaded.
+const backupExportButton = document.getElementById("export-backup-button");
+const backupImportInput = document.getElementById("import-backup-file");
+const backupStatus = document.getElementById("backup-status");
+const knownLessonIds = [...document.querySelectorAll("[data-lesson-id]")].map((button) => button.dataset.lessonId);
+
+function setBackupStatus(message, isError = false) {
+  if (!backupStatus) return;
+  backupStatus.textContent = message;
+  backupStatus.dataset.state = isError ? "error" : "success";
+}
+
+function readBackupArray(key) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(value) ? value : [];
+  } catch {
+    return [];
+  }
+}
+
+if (backupExportButton) {
+  backupExportButton.addEventListener("click", () => {
+    const backup = {
+      format: "mamun-cyber-lab-backup",
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      notes: readBackupArray(storageKey),
+      projects: readBackupArray(projectStorageKey),
+      completedLessons: getCompletedLessons().filter((id) => knownLessonIds.includes(id))
+    };
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "mamun-cyber-lab-backup.json";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    setBackupStatus("Backup downloaded. Store it somewhere private and safe.");
+  });
+}
+
+if (backupImportInput) {
+  backupImportInput.addEventListener("change", async () => {
+    const file = backupImportInput.files && backupImportInput.files[0];
+    if (!file) return;
+    try {
+      if (file.size > 1024 * 1024) throw new Error("Backup file is too large (maximum 1 MB).");
+      const backup = JSON.parse(await file.text());
+      if (!backup || backup.format !== "mamun-cyber-lab-backup" || backup.version !== 1) {
+        throw new Error("This is not a supported Mamun Cyber Lab backup.");
+      }
+      const validNotes = Array.isArray(backup.notes) && backup.notes.length <= 500 &&
+        backup.notes.every((item) => item && typeof item.id === "string" &&
+          typeof item.title === "string" && item.title.length <= 80 &&
+          typeof item.body === "string" && item.body.length <= 5000);
+      const validProjects = Array.isArray(backup.projects) && backup.projects.length <= 200 &&
+        backup.projects.every((item) => item && typeof item.id === "string" &&
+          typeof item.title === "string" && item.title.length <= 80 &&
+          typeof item.description === "string" && item.description.length <= 1000);
+      const validProgress = Array.isArray(backup.completedLessons) &&
+        backup.completedLessons.every((id) => typeof id === "string");
+      if (!validNotes || !validProjects || !validProgress) {
+        throw new Error("The backup contains invalid or unsupported data.");
+      }
+      if (!window.confirm("Restore this backup? It will replace notes, projects and lesson progress currently saved in this browser.")) {
+        setBackupStatus("Restore cancelled. Your current data was not changed.");
+        return;
+      }
+      const keys = [storageKey, projectStorageKey, progressKey];
+      const previous = keys.map((key) => localStorage.getItem(key));
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(backup.notes));
+        localStorage.setItem(projectStorageKey, JSON.stringify(backup.projects));
+        localStorage.setItem(progressKey, JSON.stringify(backup.completedLessons.filter((id) => knownLessonIds.includes(id))));
+      } catch (error) {
+        keys.forEach((key, index) => {
+          if (previous[index] === null) localStorage.removeItem(key);
+          else localStorage.setItem(key, previous[index]);
+        });
+        throw error;
+      }
+      renderNotes();
+      renderProjects();
+      updateLearningProgress();
+      setBackupStatus("Backup restored successfully on this device.");
+    } catch (error) {
+      setBackupStatus(error.message || "Could not restore this backup.", true);
+    } finally {
+      backupImportInput.value = "";
+    }
+  });
+}
+
 // Interactive Python practice lab powered by Pyodide in a Web Worker.
 // Code runs locally in this browser; it is not sent to an application server.
 const pythonCode = document.getElementById("python-code");
