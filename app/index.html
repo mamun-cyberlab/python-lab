@@ -83,6 +83,15 @@
 
       <section class="page" id="page-notes">
         <div class="page-intro"><span class="eyebrow">YOUR KNOWLEDGE BASE</span><h2>My notes</h2><p>Write down what you learn. Notes stay in this browser on this device.</p></div>
+        <section class="backup-panel" aria-labelledby="backup-heading">
+          <div><span class="eyebrow">PROTECT YOUR WORK</span><h3 id="backup-heading">Workspace backup</h3><p>Download your notes, projects and lesson progress as a JSON file. Keep the file somewhere private. Restoring replaces the data currently saved in this browser.</p></div>
+          <div class="backup-actions">
+            <button class="secondary-button" id="export-backup-button" type="button">Download backup</button>
+            <label class="secondary-button backup-import-label" for="import-backup-file">Restore backup</label>
+            <input id="import-backup-file" type="file" accept="application/json,.json" hidden>
+          </div>
+          <p class="backup-status" id="backup-status" role="status" aria-live="polite">Your data stays on this device unless you export it.</p>
+        </section>
         <form class="note-form" id="note-form"><label for="note-title">Note title</label><input id="note-title" maxlength="80" placeholder="e.g. What is a Python variable?" required><label for="note-body">Your note</label><textarea id="note-body" rows="5" maxlength="5000" placeholder="Write your explanation or code reminder…" required></textarea><button class="primary-button" type="submit">Save note <span>＋</span></button></form>
         <div class="section-heading"><div><span class="eyebrow">PERSONAL NOTES</span><h2>Saved notes</h2></div></div>
         <div id="notes-list" class="notes-list"><p class="empty-state">No notes yet. Create your first note above.</p></div>
