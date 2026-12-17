@@ -316,7 +316,7 @@ function setPythonStatus(message, state) {
 
 function startPythonWorker() {
   if (pythonWorker) return;
-  setPythonStatus("Loading Python 3 runtime… Keep this page open. The first download needs internet.", "loading");
+  setPythonStatus("Loading Python 3 runtime… Keep this page open. A first-time download needs internet and may take several minutes.", "loading");
   pythonStopButton.disabled = false;
   try {
     pythonWorker = new Worker("./python-worker.js");
@@ -328,8 +328,8 @@ function startPythonWorker() {
       pendingPythonCode = null;
       pythonRunButton.disabled = false;
       pythonStopButton.disabled = true;
-      setPythonStatus("Python download took longer than 3 minutes. Check your connection and press Run to retry.", "error");
-    }, 180000);
+      setPythonStatus("Python could not finish downloading within 5 minutes. Check your connection, then press Run to retry.", "error");
+    }, 300000);
   } catch (error) {
     pythonRunButton.disabled = false;
     setPythonStatus("This browser could not start the Python worker: " + error.message, "error");
