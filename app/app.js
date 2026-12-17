@@ -412,6 +412,9 @@ function executePython(code) {
 
 function stopPython() {
   if (pythonTimeout) clearTimeout(pythonTimeout);
+  if (pythonLoadTimeout) clearTimeout(pythonLoadTimeout);
+  pythonTimeout = null;
+  pythonLoadTimeout = null;
   pythonWorker?.terminate();
   pythonWorker = null;
   pythonReady = false;
@@ -466,7 +469,8 @@ function runWebPreview() {
   const html = webHtmlCode.value;
   const css = webCssCode.value.replace(/<\/style/gi, "<\\/style");
   const js = webJsCode.value.replace(/<\/script/gi, "<\\/script");
-  const documentText = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>' + css + '</style></head><body>' + html + '<script>' + js + '</script></body></html>';
+  const csp = "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'\">";
+  const documentText = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' + csp + '<style>' + css + '</style></head><body>' + html + '<script>' + js + '</script></body></html>';
   webPreviewFrame.srcdoc = documentText;
   webLabStatus.textContent = "Preview updated. Try clicking the button in your preview.";
 }
