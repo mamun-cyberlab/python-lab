@@ -4,7 +4,9 @@ let pyodide;
 
 async function startPython() {
   try {
+    self.postMessage({ type: "loading", message: "Downloading Python loader…" });
     importScripts("https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js");
+    self.postMessage({ type: "loading", message: "Loading Python engine and standard library… This may take a few minutes on a slow connection." });
     pyodide = await loadPyodide({
       indexURL: "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/"
     });
@@ -15,20 +17,22 @@ async function startPython() {
 }
 
 self.onmessage = async (event) => {
+  if (event.data?.type === "stop") {
+    self.close();
+    return;
+  }
   if (!pyodide || event.data?.type !== "run") return;
 
   try {
-    // Capture print() output explicitly and return it to the app.
-    // This avoids relying on browser/worker stdout buffering.
     const wrappedCode =
-      "import sys as __mcl_sys, io as __mcl_io\n" +
-      "__mcl_capture = __mcl_io.StringIO()\n" +
-      "__mcl_previous_stdout = __mcl_sys.stdout\n" +
-      "__mcl_sys.stdout = __mcl_capture\n" +
-      "try:\n" +
-      "    exec(compile(" + JSON.stringify(event.data.code) + ", '<mamun-cyber-lab>', 'exec'), globals())\n" +
-      "finally:\n" +
-      "    __mcl_sys.stdout = __mcl_previous_stdout\n" +
+      "import sys as __mcl_sys, io as __mcl_io\\n" +
+      "__mcl_capture = __mcl_io.StringIO()\\n" +
+      "__mcl_previous_stdout = __mcl_sys.stdout\\n" +
+      "__mcl_sys.stdout = __mcl_capture\\n" +
+      "try:\\n" +
+      "    exec(compile(" + JSON.stringify(event.data.code) + ", '<mamun-cyber-lab>', 'exec'), globals())\\n" +
+      "finally:\\n" +
+      "    __mcl_sys.stdout = __mcl_previous_stdout\\n" +
       "__mcl_capture.getvalue()";
 
     const output = await pyodide.runPythonAsync(wrappedCode);
