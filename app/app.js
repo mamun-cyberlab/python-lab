@@ -317,6 +317,7 @@ function setPythonStatus(message, state) {
 function startPythonWorker() {
   if (pythonWorker) return;
   setPythonStatus("Loading Python 3 runtime… Keep this page open. The first download needs internet.", "loading");
+  pythonStopButton.disabled = false;
   try {
     pythonWorker = new Worker("./python-worker.js");
     // Prevent a blocked or stalled CDN download from leaving the Run button disabled forever.
@@ -327,8 +328,8 @@ function startPythonWorker() {
       pendingPythonCode = null;
       pythonRunButton.disabled = false;
       pythonStopButton.disabled = true;
-      setPythonStatus("Python download timed out. Check your internet connection and try Run again.", "error");
-    }, 45000);
+      setPythonStatus("Python download took longer than 3 minutes. Check your connection and press Run to retry.", "error");
+    }, 180000);
   } catch (error) {
     pythonRunButton.disabled = false;
     setPythonStatus("This browser could not start the Python worker: " + error.message, "error");
@@ -336,7 +337,9 @@ function startPythonWorker() {
   }
   pythonWorker.onmessage = (event) => {
     const data = event.data || {};
-    if (data.type === "ready") {
+    if (data.type === "loading") {
+      setPythonStatus(data.message || "Loading Python runtime…", "loading");
+    } else if (data.type === "ready") {
       clearTimeout(pythonLoadTimeout);
       pythonLoadTimeout = null;
       pythonReady = true;
