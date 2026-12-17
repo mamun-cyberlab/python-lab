@@ -5,7 +5,8 @@ A lightweight, responsive Progressive Web App for personal programming and defen
 ## Current features
 
 - Dashboard with navigation for Overview, Learning Path, Python Centre, Web Development, Cybersecurity Basics, Notes, Projects, and Safe Lab.
-- Beginner Python lessons and a knowledge-check quiz.\n- Interactive Python Practice Lab powered by Pyodide in a browser Web Worker. Python code runs locally in the browser, not on an application server. The runtime is downloaded from jsDelivr on first use and needs an internet connection to initialize.
+- Beginner Python lessons and a knowledge-check quiz.
+- Interactive Python Practice Lab powered by Pyodide in a browser Web Worker. Python code runs locally in the browser, not on an application server. The runtime is downloaded from jsDelivr on first use and needs an internet connection to initialize.
 - HTML, CSS, and JavaScript sample lessons.
 - Defensive cybersecurity fundamentals and responsible-testing guidance.
 - Notes with add/delete actions.
@@ -35,11 +36,17 @@ Notes, custom projects, and learning progress are stored in browser localStorage
 
 ## Current limitations
 
-- No user accounts, authentication, cloud database, or cross-device sync.
-- The Python runtime is browser-based, not a full operating-system terminal. It has limited access to files, system commands and networking. A 15-second execution limit helps stop runaway code.\n- The Pyodide runtime is downloaded from a third-party CDN when first opened; the app shell can work offline after caching, but a fresh Python runtime load may still need internet. Browser caching may retain the runtime, but offline availability is not guaranteed.
+- No user accounts, server-side authentication, cloud database, or cross-device sync. This is a personal learning PWA, not a production multi-user service.
+- The Python runtime is browser-based, not a full operating-system terminal. It has limited access to files, system commands and networking. A 15-second execution limit helps stop runaway code. The Stop button terminates the worker and clears pending timers.
+- The Pyodide runtime is downloaded from a third-party CDN when first opened; the app shell can work offline after caching, but a fresh Python runtime load may still need internet. Browser caching may retain the runtime, but offline availability is not guaranteed.
 - No network scanning, exploit tools, or remote testing features.
 - Offline availability depends on a successful first load and service-worker installation; browser storage and cache can be cleared by the browser.
 
 ## Safety
 
 Use the learning material and any future lab tools only on devices and systems you own or have explicit permission to test. Do not run code copied from unknown sources, and never paste passwords, private keys or other secrets into the Python editor.
+
+
+## Before sharing publicly
+
+This app intentionally has no account system or server-side access control. Do not put private user data on a public host and assume it is protected. A production multi-user release needs a separately designed backend, secure authentication, authorization, HTTPS, server-side validation, and privacy/security testing. The Web Development Lab preview uses a sandboxed iframe with a restrictive Content Security Policy; still treat pasted code as untrusted.
