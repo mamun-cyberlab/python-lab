@@ -632,6 +632,42 @@ function openGuidedLesson(id, article) {
   taskTitle.textContent = "Your practice task";
   const taskText = document.createElement("p");
   taskText.textContent = task;
+  const workLabel = document.createElement("label");
+  workLabel.className = "guided-work-label";
+  workLabel.textContent = "Your answer / notes";
+  workLabel.htmlFor = "guided-work-answer";
+  const workAnswer = document.createElement("textarea");
+  workAnswer.id = "guided-work-answer";
+  workAnswer.className = "guided-work-answer";
+  workAnswer.rows = 4;
+  workAnswer.maxLength = 3000;
+  workAnswer.placeholder = "Write your solution, notes or what you learned…";
+  workAnswer.setAttribute("aria-label", "Your practice answer");
+  const lessonWorkKey = "mamunCyberLabLessonWork";
+  let savedWork = {};
+  try { savedWork = JSON.parse(localStorage.getItem(lessonWorkKey) || "{}") || {}; } catch {}
+  workAnswer.value = typeof savedWork[id] === "string" ? savedWork[id] : "";
+  const saveWork = document.createElement("button");
+  saveWork.type = "button";
+  saveWork.className = "secondary-button";
+  saveWork.textContent = "Save practice answer";
+  const workStatus = document.createElement("span");
+  workStatus.className = "guided-work-status";
+  workStatus.setAttribute("role", "status");
+  saveWork.addEventListener("click", () => {
+    try {
+      let allWork = {};
+      try { allWork = JSON.parse(localStorage.getItem(lessonWorkKey) || "{}") || {}; } catch {}
+      allWork[id] = workAnswer.value;
+      localStorage.setItem(lessonWorkKey, JSON.stringify(allWork));
+      workStatus.textContent = "Saved on this device ✓";
+    } catch {
+      workStatus.textContent = "Could not save. Check browser storage space/settings.";
+    }
+  });
+  const workActions = document.createElement("div");
+  workActions.className = "guided-work-actions";
+  workActions.append(saveWork, workStatus);
   const actions = document.createElement("div");
   actions.className = "guided-lesson-actions";
   const copy = document.createElement("button");
@@ -653,7 +689,7 @@ function openGuidedLesson(id, article) {
   const note = document.createElement("p");
   note.className = "guided-lesson-note";
   note.textContent = "Study the explanation, try the example, then complete the practice task. Mark this lesson complete only when you are comfortable with it.";
-  lessonPanel.append(head, explainTitle, explain, exampleTitle, code, taskTitle, taskText, actions, note);
+  lessonPanel.append(head, explainTitle, explain, exampleTitle, code, taskTitle, taskText, workLabel, workAnswer, workActions, actions, note);
   lessonPanel.hidden = false;
   lessonPanel.scrollIntoView({ behavior: "smooth", block: "start" });
 }
