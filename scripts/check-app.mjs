@@ -51,6 +51,44 @@ for (const file of ["./index.html", "./app.js", "./python-worker.js", "./login-v
   if (!sw.includes('"' + file + '"')) fail("Service worker precache list is missing " + file);
 }
 
+
+// Catch broken learning content and duplicate HTML IDs before deployment.
+const appJs = readFileSync(join(appDir, "app.js"), "utf8");
+const lessonIds = [...index.matchAll(/data-lesson-id="([^"]+)"/g)].map((match) => match[1]);
+const guideIds = new Set([...appJs.matchAll(/^\\s{2}"([^"]+)": \\[/gm)].map((match) => match[1]));
+if (lessonIds.length < 30) fail("Expected at least 30 guided lessons; found " + lessonIds.length + ".");
+if (new Set(lessonIds).size !== lessonIds.length) fail("Duplicate data-lesson-id values found in app/index.html.");
+for (const id of lessonIds) {
+  if (!guideIds.has(id)) fail("Lesson has no guide definition: " + id);
+}
+for (const id of guideIds) {
+  if (!lessonIds.includes(id)) fail("Guide definition has no matching lesson card: " + id);
+}
+
+for (const file of ["index.html", "login-v2.html", "signup-v2.html"]) {
+  const html = readFileSync(join(appDir, file), "utf8");
+  const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map((match) => match[1]);
+  if (new Set(ids).size !== ids.length) fail("Duplicate HTML id found in app/" + file);
+}
+if (!index.includes('sandbox="allow-scripts"') || index.includes('sandbox="allow-scripts allow-same-origin"')) {
+  fail("Web preview must allow scripts without granting same-origin access.");
+}
+if (!appJs.includes("setTimeout") || !appJs.includes("execution exceeded 15 seconds")) {
+  fail("Python lab must keep its execution timeout guard.");
+}
+if (!worker.includes("self.close()") || !worker.includes("v0.27.7")) {
+  fail("Python worker must support stop messages and use a pinned Pyodide version.");
+}
+const auth = readFileSync(join(appDir, "auth-v2.js"), "utf8");
+const authPages = readFileSync(join(appDir, "auth-pages-v2.js"), "utf8");
+if (!auth.includes("PBKDF2") || !auth.includes("SHA-256")) fail("Local demo authentication must derive password hashes with PBKDF2/SHA-256.");
+if (!authPages.includes("password.length<10")) fail("Signup must enforce the minimum password length.");
+if (!readFileSync(join(appDir, "login-v2.html"), "utf8").includes("Local demo only")) {
+  fail("Login page must clearly disclose that authentication is local-demo only.");
+}
+console.log("OK: guided lesson IDs and guide definitions (" + lessonIds.length + ")");
+console.log("OK: unique HTML IDs, isolated web preview, Python stop/timeout and auth safeguards");
+
 if (failures) {
   console.error("\n" + failures + " check(s) failed.");
   process.exitCode = 1;
