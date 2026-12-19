@@ -98,3 +98,19 @@
 
 /* Expanded course roadmap */
 .course-heading{font-size:17px;margin:30px 0 6px;color:var(--green)}.course-summary{font-size:12px;line-height:1.65;color:var(--muted);margin:0 0 14px}.lesson-item>div{min-width:0}.lesson-item>div p{max-width:760px}
+
+
+/* Guided lesson workspace */
+.guided-lesson-panel{background:#101d2e;border:1px solid #3e8069;border-radius:14px;padding:22px;margin:0 0 22px;scroll-margin-top:20px}
+.guided-lesson-panel[hidden]{display:none}
+.guided-lesson-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.guided-lesson-head h3{font-size:21px;margin:6px 0 0}
+.guided-lesson-panel h4{font-size:13px;color:#9de8c1;margin:18px 0 7px}
+.guided-lesson-panel p{font-size:13px;line-height:1.7;color:#b9c9da}
+.guided-lesson-code{white-space:pre-wrap;overflow:auto;background:#050c15;border:1px solid #25394f;border-radius:9px;padding:15px;color:#c9e5d8;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+.guided-lesson-actions{display:flex;gap:9px;flex-wrap:wrap}
+.guided-lesson-actions .primary-button{margin:0}
+.guided-lesson-note{border-top:1px solid var(--line);padding-top:12px;color:var(--muted)!important;font-size:11px!important}
+.open-lesson-button{flex-shrink:0;border:1px solid #3b5c78;background:#142a40;color:#c4dcf5;border-radius:8px;padding:8px 11px;font:inherit;font-size:11px;cursor:pointer}
+.open-lesson-button:hover{border-color:#76baff}
+@media(max-width:720px){.guided-lesson-panel{padding:15px}.guided-lesson-head{align-items:flex-start}.lesson-item{flex-wrap:wrap}.lesson-item>div{flex:1 1 calc(100% - 50px)}.open-lesson-button{margin-left:45px}}
