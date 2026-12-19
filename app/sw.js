@@ -1,4 +1,4 @@
-const CACHE_NAME = "mamun-cyber-lab-v15";
+const CACHE_NAME = "mamun-cyber-lab-v16";
 const APP_FILES = ["./", "./index.html", "./styles.css", "./app.js", "./python-worker.js", "./auth-v2.js", "./auth-session-v2.js", "./auth-pages-v2.js", "./login-v2.html", "./signup-v2.html", "./manifest.webmanifest", "./icons/icon.svg"];
 
 self.addEventListener("install", (event) => {
