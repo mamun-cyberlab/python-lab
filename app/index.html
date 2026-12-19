@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#08111f">
   <meta name="description" content="Mamun Cyber Lab — a personal space to learn programming and practice cybersecurity safely.">
   <title>Mamun Cyber Lab</title>
+  <script>try{const s=JSON.parse(sessionStorage.getItem("mcl_demo_session_v2")||"null");if(!s||!s.email||!s.name)location.replace("./login-v2.html");}catch(e){location.replace("./login-v2.html");}</script>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
@@ -31,6 +32,7 @@
       </nav>
       <div class="sidebar-bottom">
         <div class="offline-indicator"><i></i><span id="connection-status">Checking connection…</span></div>
+        <div class="auth-sidebar" id="auth-sidebar"><p class="auth-welcome">Signed in as</p><strong id="auth-user-name"></strong><button type="button" class="auth-link" id="logout-button">Logout</button></div>
         <p>Learn • Build • Practice safely</p>
         <small>Version 1.0.0</small>
       </div>
@@ -249,6 +251,8 @@ button { padding: 10px 16px; cursor: pointer; }</textarea></article>
       <footer class="app-footer"><span>© Mamun Cyber Lab</span><span>Made for learning · Stay curious, stay ethical</span></footer>
     </main>
   </div>
+  <script src="./auth-v2.js" defer></script>
+  <script src="./auth-session-v2.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>
