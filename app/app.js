@@ -258,11 +258,17 @@ const backupExportButton = document.getElementById("export-backup-button");
 const backupImportInput = document.getElementById("import-backup-file");
 const backupStatus = document.getElementById("backup-status");
 const knownLessonIds = [...document.querySelectorAll("[data-lesson-id]")].map((button) => button.dataset.lessonId);
+const lessonWorkStorageKey = "mamunCyberLabLessonWork";
 
 function setBackupStatus(message, isError = false) {
   if (!backupStatus) return;
   backupStatus.textContent = message;
   backupStatus.dataset.state = isError ? "error" : "success";
+}
+
+function readBackupObject(key) {
+  try { const value = JSON.parse(localStorage.getItem(key) || "{}"); return value && typeof value === "object" && !Array.isArray(value) ? value : {}; }
+  catch { return {}; }
 }
 
 function readBackupArray(key) {
@@ -282,7 +288,8 @@ if (backupExportButton) {
       exportedAt: new Date().toISOString(),
       notes: readBackupArray(storageKey),
       projects: readBackupArray(projectStorageKey),
-      completedLessons: getCompletedLessons().filter((id) => knownLessonIds.includes(id))
+      completedLessons: getCompletedLessons().filter((id) => knownLessonIds.includes(id)),
+      practiceAnswers: readBackupObject(lessonWorkStorageKey)
     };
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -317,19 +324,26 @@ if (backupImportInput) {
           typeof item.description === "string" && item.description.length <= 1000);
       const validProgress = Array.isArray(backup.completedLessons) &&
         backup.completedLessons.every((id) => typeof id === "string");
-      if (!validNotes || !validProjects || !validProgress) {
+      const validPractice = backup.practiceAnswers === undefined ||
+        (backup.practiceAnswers && typeof backup.practiceAnswers === "object" &&
+          !Array.isArray(backup.practiceAnswers) &&
+          Object.entries(backup.practiceAnswers).length <= 100 &&
+          Object.entries(backup.practiceAnswers).every(([id, answer]) =>
+            knownLessonIds.includes(id) && typeof answer === "string" && answer.length <= 3000));
+      if (!validNotes || !validProjects || !validProgress || !validPractice) {
         throw new Error("The backup contains invalid or unsupported data.");
       }
       if (!window.confirm("Restore this backup? It will replace notes, projects and lesson progress currently saved in this browser.")) {
         setBackupStatus("Restore cancelled. Your current data was not changed.");
         return;
       }
-      const keys = [storageKey, projectStorageKey, progressKey];
+      const keys = [storageKey, projectStorageKey, progressKey, lessonWorkStorageKey];
       const previous = keys.map((key) => localStorage.getItem(key));
       try {
         localStorage.setItem(storageKey, JSON.stringify(backup.notes));
         localStorage.setItem(projectStorageKey, JSON.stringify(backup.projects));
         localStorage.setItem(progressKey, JSON.stringify(backup.completedLessons.filter((id) => knownLessonIds.includes(id))));
+        localStorage.setItem(lessonWorkStorageKey, JSON.stringify(backup.practiceAnswers || {}));
       } catch (error) {
         keys.forEach((key, index) => {
           if (previous[index] === null) localStorage.removeItem(key);
@@ -643,7 +657,7 @@ function openGuidedLesson(id, article) {
   workAnswer.maxLength = 3000;
   workAnswer.placeholder = "Write your solution, notes or what you learned…";
   workAnswer.setAttribute("aria-label", "Your practice answer");
-  const lessonWorkKey = "mamunCyberLabLessonWork";
+  const lessonWorkKey = lessonWorkStorageKey;
   let savedWork = {};
   try { savedWork = JSON.parse(localStorage.getItem(lessonWorkKey) || "{}") || {}; } catch {}
   workAnswer.value = typeof savedWork[id] === "string" ? savedWork[id] : "";
