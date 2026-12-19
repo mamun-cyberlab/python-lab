@@ -128,3 +128,21 @@
 .guided-work-answer:focus{outline:2px solid #3eac80;outline-offset:2px}
 .guided-work-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:9px 0 14px}
 .guided-work-status{font-size:11px;color:#9de8c1}
+
+
+/* Keep account controls visible in the top bar on desktop and mobile. */
+.topbar .auth-sidebar{display:flex;align-items:center;gap:9px;margin:0;padding:0;background:transparent;border:0;flex-wrap:nowrap}
+.topbar .auth-welcome{display:none}
+.topbar #auth-user-name{display:block;margin:0;color:var(--muted);font-size:11px;max-width:150px}
+.topbar .auth-link{width:auto;min-width:76px;padding:9px 12px;background:#302027;border-color:#70424b;color:#ffd1d1}
+.topbar .auth-link:hover{border-color:#ff9c9c;color:#fff}
+.note-actions{display:flex;align-items:center;justify-content:flex-start;gap:9px;flex-wrap:wrap}
+.note-actions>span{margin-right:auto}
+.note-actions .secondary-button,.note-actions .delete-note{min-height:34px;padding:7px 12px;font-size:12px;font-weight:700}
+.note-actions .secondary-button{border-color:#456b82;background:#172d40;color:#e8f4ff}
+.note-actions .delete-note{border-color:#80505a;background:#321f29;color:#ffd1d1}
+@media(max-width:720px){
+  .topbar .auth-sidebar{gap:5px}
+  .topbar #auth-user-name{display:none}
+  .topbar .auth-link{min-width:66px;padding:8px 9px;font-size:11px}
+}
