@@ -25,7 +25,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
-  const isAppCode = request.mode === "navigate" || /\\.(?:html|css|js)$/i.test(url.pathname);
+  const isAppCode = request.mode === "navigate" || /\.(?:html|css|js)$/i.test(url.pathname);
 
   event.respondWith((async () => {
     if (isAppCode) {
