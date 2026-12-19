@@ -24,6 +24,7 @@ function saveNotes(notes) {
   localStorage.setItem(storageKey, JSON.stringify(notes));
   renderNotes();
 }
+let editingNoteId = null;
 function renderNotes() {
   const notes = readNotes();
   document.getElementById("note-count").textContent = String(notes.length);
@@ -44,12 +45,23 @@ function renderNotes() {
     actions.className = "note-actions";
     const date = document.createElement("span");
     date.textContent = new Date(note.createdAt).toLocaleString();
+    const edit = document.createElement("button");
+    edit.className = "secondary-button";
+    edit.type = "button";
+    edit.textContent = "Edit";
+    edit.addEventListener("click", () => {
+      editingNoteId = note.id;
+      document.getElementById("note-title").value = note.title;
+      document.getElementById("note-body").value = note.body;
+      document.querySelector("#note-form button[type=submit]").textContent = "Update note";
+      document.getElementById("note-title").focus();
+    });
     const remove = document.createElement("button");
     remove.className = "delete-note";
     remove.type = "button";
     remove.textContent = "Delete";
     remove.addEventListener("click", () => saveNotes(readNotes().filter((item) => item.id !== note.id)));
-    actions.append(date, remove);
+    actions.append(date, edit, remove);
     card.append(title, body, actions);
     list.append(card);
   });
@@ -59,8 +71,17 @@ document.getElementById("note-form").addEventListener("submit", (event) => {
   const title = document.getElementById("note-title");
   const body = document.getElementById("note-body");
   const notes = readNotes();
-  notes.unshift({ id: Date.now().toString(), title: title.value.trim(), body: body.value.trim(), createdAt: Date.now() });
-  saveNotes(notes);
+  if (editingNoteId) {
+    const updated = notes.map((note) => note.id === editingNoteId
+      ? { ...note, title: title.value.trim(), body: body.value.trim(), updatedAt: Date.now() }
+      : note);
+    editingNoteId = null;
+    saveNotes(updated);
+    document.querySelector("#note-form button[type=submit]").textContent = "Save note ＋";
+  } else {
+    notes.unshift({ id: Date.now().toString(), title: title.value.trim(), body: body.value.trim(), createdAt: Date.now() });
+    saveNotes(notes);
+  }
   event.target.reset();
   title.focus();
 });
@@ -135,6 +156,8 @@ function updateLearningProgress() {
   const bar = document.getElementById("learning-progress-bar");
   if (count) count.textContent = completed.length + " of " + total + " lessons completed";
   if (bar) bar.style.width = (total ? Math.round(completed.length / total * 100) : 0) + "%";
+  const topicCount = document.getElementById("learning-topic-count");
+  if (topicCount) topicCount.textContent = String(total);
 }
 document.querySelectorAll("[data-lesson-id]").forEach((button) => {
   button.addEventListener("click", () => {
@@ -162,13 +185,31 @@ function renderProjects() {
   const container = document.getElementById("custom-projects");
   if (!container) return;
   container.replaceChildren();
-  readProjects().forEach((project) => {
+  const projects = readProjects();
+  const projectCount = document.getElementById("project-count");
+  if (projectCount) projectCount.textContent = String(projects.length + 3);
+  projects.forEach((project) => {
     const card = document.createElement("article");
     card.className = "project-card";
     const title = document.createElement("h3");
     title.textContent = project.title;
     const description = document.createElement("p");
     description.textContent = project.description;
+    const status = document.createElement("select");
+    status.className = "project-status";
+    status.setAttribute("aria-label", "Project status");
+    [["planned", "Planned"], ["in-progress", "In progress"], ["completed", "Completed"]].forEach(([value, label]) => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = label;
+      status.append(option);
+    });
+    status.value = project.status || "planned";
+    status.addEventListener("change", () => {
+      const updated = readProjects().map((item) => item.id === project.id ? { ...item, status: status.value } : item);
+      localStorage.setItem(projectStorageKey, JSON.stringify(updated));
+      renderProjects();
+    });
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "delete-note";
@@ -177,7 +218,7 @@ function renderProjects() {
       localStorage.setItem(projectStorageKey, JSON.stringify(readProjects().filter((item) => item.id !== project.id)));
       renderProjects();
     });
-    card.append(title, description, remove);
+    card.append(title, description, status, remove);
     container.append(card);
   });
 }
@@ -188,7 +229,7 @@ if (projectForm) {
     const title = document.getElementById("project-title");
     const description = document.getElementById("project-description");
     const projects = readProjects();
-    projects.unshift({ id: Date.now().toString(), title: title.value.trim(), description: description.value.trim() });
+    projects.unshift({ id: Date.now().toString(), title: title.value.trim(), description: description.value.trim(), status: "planned" });
     localStorage.setItem(projectStorageKey, JSON.stringify(projects));
     projectForm.reset();
     renderProjects();
