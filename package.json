@@ -1,0 +1,9 @@
+{
+  "name": "mamun-cyber-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-first personal programming and cybersecurity learning workspace",
+  "scripts": {
+    "check": "node scripts/check-app.mjs"
+  }
+}
