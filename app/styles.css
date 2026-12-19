@@ -184,3 +184,11 @@
 .academy-actions .primary-button{margin:0}
 @media(max-width:950px){.academy-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.academy-summary{gap:7px}.academy-summary>div{padding:10px}.academy-summary strong{font-size:20px}.academy-summary span{font-size:9px}.academy-topic-grid{grid-template-columns:1fr}.academy-tools{display:grid}.academy-tools>*{width:100%}.academy-level>summary{align-items:flex-start}.academy-count{font-size:9px}}
+
+
+/* Python Academy lesson knowledge check */
+.academy-quiz{display:grid;gap:9px;margin:10px 0 14px}
+.academy-choice{display:flex;align-items:flex-start;gap:9px;padding:11px;border:1px solid var(--line);border-radius:9px;background:#0b1725;color:var(--text);font-size:12px;line-height:1.55;cursor:pointer}
+.academy-choice input{margin-top:3px;accent-color:var(--green)}
+.academy-quiz-feedback{min-height:18px;margin:0;font-weight:700}
+.academy-quiz-feedback.is-correct{color:#83ddb0}
