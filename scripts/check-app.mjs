@@ -62,7 +62,7 @@ for (const id of missingGuides) fail("Lesson has no guide definition: " + id);
 
 for (const file of ["index.html", "login-v2.html", "signup-v2.html"]) {
   const html = readFileSync(join(appDir, file), "utf8");
-  const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map((match) => match[1]);
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
   if (new Set(ids).size !== ids.length) fail("Duplicate HTML id found in app/" + file);
 }
 if (!index.includes('sandbox="allow-scripts"') || index.includes('sandbox="allow-scripts allow-same-origin"')) {
