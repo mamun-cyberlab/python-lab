@@ -122,3 +122,9 @@
 
 .note-form-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
 .note-form-actions #note-cancel-edit[hidden]{display:none}
+
+.guided-work-label{display:block;margin:12px 0 7px;color:#9de8c1;font-size:12px;font-weight:700}
+.guided-work-answer{display:block;width:100%;min-height:90px;resize:vertical;background:#07101c;border:1px solid #30445b;border-radius:9px;color:#eaf3fb;padding:12px;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
+.guided-work-answer:focus{outline:2px solid #3eac80;outline-offset:2px}
+.guided-work-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:9px 0 14px}
+.guided-work-status{font-size:11px;color:#9de8c1}
