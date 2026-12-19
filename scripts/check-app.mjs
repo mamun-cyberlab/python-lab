@@ -35,8 +35,14 @@ for (const file of htmlFiles) {
 }
 
 const index = readFileSync(join(appDir, "index.html"), "utf8");
-for (const id of ["python-run-button", "python-stop-button", "python-code", "web-run-button", "web-preview-frame", "note-form", "project-form", "auth-guest-area", "auth-user-area"]) {
+for (const id of ["python-run-button", "python-stop-button", "python-code", "web-run-button", "web-preview-frame", "note-form", "project-form", "auth-sidebar", "auth-user-name", "logout-button"]) {
   if (!index.includes('id="' + id + '"')) fail("Expected app control not found in app/index.html: " + id);
+}
+if (!index.includes('mcl_demo_session_v2') || !index.includes('login-v2.html')) {
+  fail("Workspace must require an authenticated local session before opening.");
+}
+for (const script of ["./auth-v2.js", "./auth-session-v2.js"]) {
+  if (!index.includes('src="' + script + '"')) fail("Workspace is missing authentication script: " + script);
 }
 const worker = readFileSync(join(appDir, "python-worker.js"), "utf8");
 if (!worker.includes("loadPyodide") || !worker.includes("setStdout")) fail("Python worker is missing Pyodide setup or stdout handling.");
