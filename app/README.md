@@ -5,7 +5,9 @@ A lightweight, responsive Progressive Web App for personal programming and defen
 ## Current features
 
 - Dashboard with navigation for Overview, Learning Path, Python Centre, Web Development, Cybersecurity Basics, Notes, Projects, and Safe Lab.
-- Beginner Python lessons and a knowledge-check quiz.
+- Structured 24-lesson roadmap covering Python, web development and cybersecurity foundations.
+- Expanded Python and web development learning centres with examples, explanations and practice prompts.
+- Cybersecurity course covering ethics, operating systems, networking, web security, identity, threats, incident response and reporting.
 - Interactive Python Practice Lab powered by Pyodide in a browser Web Worker. Python code runs locally in the browser, not on an application server. The runtime is downloaded from jsDelivr on first use and needs an internet connection to initialize.
 - HTML, CSS, and JavaScript sample lessons.
 - Defensive cybersecurity fundamentals and responsible-testing guidance.
