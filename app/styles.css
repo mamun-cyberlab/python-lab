@@ -114,3 +114,8 @@
 .open-lesson-button{flex-shrink:0;border:1px solid #3b5c78;background:#142a40;color:#c4dcf5;border-radius:8px;padding:8px 11px;font:inherit;font-size:11px;cursor:pointer}
 .open-lesson-button:hover{border-color:#76baff}
 @media(max-width:720px){.guided-lesson-panel{padding:15px}.guided-lesson-head{align-items:flex-start}.lesson-item{flex-wrap:wrap}.lesson-item>div{flex:1 1 calc(100% - 50px)}.open-lesson-button{margin-left:45px}}
+
+.project-status{display:block;width:100%;margin:12px 0 10px;padding:9px;border:1px solid #30445b;border-radius:8px;background:#091525;color:var(--text);font:inherit;font-size:12px}
+.project-status:focus{outline:2px solid #3eac80;outline-offset:1px}
+.note-actions{gap:8px;flex-wrap:wrap}
+.note-actions .secondary-button{padding:5px 9px;font-size:10px}
