@@ -1,18 +1,18 @@
-// Runs Python locally in a browser Web Worker using Pyodide.
-// User code is not sent to a Mamun Cyber Lab server.
-let pyodide;
+// Python runs locally in this browser worker using Pyodide.
+let pyodide = null;
+let isRunning = false;
 
 async function startPython() {
   try {
-    self.postMessage({ type: "loading", message: "Downloading Python loader…" });
+    self.postMessage({type:"loading",message:"Downloading Python runtime…"});
     importScripts("https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js");
-    self.postMessage({ type: "loading", message: "Loading Python engine and standard library… This may take a few minutes on a slow connection." });
+    self.postMessage({type:"loading",message:"Loading Python engine and standard library…"});
     pyodide = await loadPyodide({
-      indexURL: "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/"
+      indexURL:"https://cdn.jsdelivr.net/pyodide/v0.27.7/full/"
     });
-    self.postMessage({ type: "ready" });
+    self.postMessage({type:"ready"});
   } catch (error) {
-    self.postMessage({ type: "init-error", message: error.message || String(error) });
+    self.postMessage({type:"init-error",message:error?.stack || error?.message || String(error)});
   }
 }
 
@@ -21,25 +21,18 @@ self.onmessage = async (event) => {
     self.close();
     return;
   }
-  if (!pyodide || event.data?.type !== "run") return;
+  if (!pyodide || event.data?.type !== "run" || isRunning) return;
 
+  isRunning = true;
   try {
-    const wrappedCode =
-      "import sys as __mcl_sys, io as __mcl_io\n" +
-      "__mcl_capture = __mcl_io.StringIO()\n" +
-      "__mcl_previous_stdout = __mcl_sys.stdout\n" +
-      "__mcl_sys.stdout = __mcl_capture\n" +
-      "try:\n" +
-      "    exec(compile(" + JSON.stringify(event.data.code) + ", '<mamun-cyber-lab>', 'exec'), globals())\n" +
-      "finally:\n" +
-      "    __mcl_sys.stdout = __mcl_previous_stdout\n" +
-      "__mcl_capture.getvalue()";
-
-    const output = await pyodide.runPythonAsync(wrappedCode);
-    if (output) self.postMessage({ type: "output", stream: "stdout", text: output });
-    self.postMessage({ type: "finished" });
+    pyodide.setStdout({batched:(text)=>self.postMessage({type:"output",stream:"stdout",text})});
+    pyodide.setStderr({batched:(text)=>self.postMessage({type:"output",stream:"stderr",text})});
+    await pyodide.runPythonAsync(event.data.code);
+    self.postMessage({type:"finished"});
   } catch (error) {
-    self.postMessage({ type: "runtime-error", message: error.message || String(error) });
+    self.postMessage({type:"runtime-error",message:error?.stack || error?.message || String(error)});
+  } finally {
+    isRunning = false;
   }
 };
 
