@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <title>Login · Mamun Cyber Lab</title>
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    body{display:grid;place-items:center;padding:22px;min-height:100vh}
+    .auth-card{width:min(100%,430px);padding:28px;background:#101d2e;border:1px solid #23364d;border-radius:16px;box-shadow:0 22px 70px #0005}
+    .auth-card h1{font-size:25px;margin:10px 0 6px}.auth-card p{color:#91a3b9;font-size:13px;line-height:1.6}
+    .auth-card form{display:grid;gap:10px;margin-top:20px}.auth-card label{font-size:12px;color:#c0d2e4}
+    .auth-card input{width:100%;padding:12px;border:1px solid #30445b;border-radius:8px;background:#091525;color:#edf4fc;font:inherit}
+    .auth-card input:focus{outline:2px solid #3eac80;outline-offset:1px}
+    .auth-card button{margin-top:8px}.auth-message{min-height:20px;font-size:12px}.auth-message[data-state="error"]{color:#ffaaa3}.auth-message[data-state="success"]{color:#9de8c1}
+    .auth-card a{color:#9de8c1}.auth-back{display:inline-block;margin-top:18px;font-size:12px}
+    .auth-warning{border-left:3px solid #b78c42;padding-left:10px;font-size:11px!important}
+  </style>
+</head>
+<body>
+  <main class="auth-card">
+    <a class="brand" href="./index.html" style="padding:0;text-decoration:none">
+      <span class="brand-mark">M<span>CL</span></span>
+      <span><strong>Mamun Cyber Lab</strong><small>PERSONAL WORKSPACE</small></span>
+    </a>
+    <h1>Welcome back</h1>
+    <p>Log in to open your Mamun Cyber Lab workspace.</p>
+    <form id="login-form">
+      <label for="email">Email</label><input id="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+      <button class="primary-button" type="submit">Login</button>
+    </form>
+    <p>New here? <a href="./signup-v2.html">Create an account</a></p>
+    <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
+    <p class="auth-warning">Local demo only. This account is stored in this browser and is not a secure server account. Do not use a real or reused password.</p>
+    <a class="auth-back" href="./index.html">← Back to workspace</a>
+  </main>
+  <script src="./auth-v2.js" defer></script>
+  <script src="./auth-pages-v2.js" defer></script>
+</body>
+</html>
