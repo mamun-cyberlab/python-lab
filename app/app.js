@@ -25,6 +25,15 @@ function saveNotes(notes) {
   renderNotes();
 }
 let editingNoteId = null;
+function resetNoteEditor() {
+  editingNoteId = null;
+  const form = document.getElementById("note-form");
+  form?.reset();
+  const submit = form?.querySelector('button[type="submit"]');
+  if (submit) submit.textContent = "Save note ＋";
+  const cancel = document.getElementById("note-cancel-edit");
+  if (cancel) cancel.hidden = true;
+}
 function renderNotes() {
   const notes = readNotes();
   document.getElementById("note-count").textContent = String(notes.length);
@@ -54,13 +63,17 @@ function renderNotes() {
       document.getElementById("note-title").value = note.title;
       document.getElementById("note-body").value = note.body;
       document.querySelector("#note-form button[type=submit]").textContent = "Update note";
+      document.getElementById("note-cancel-edit").hidden = false;
       document.getElementById("note-title").focus();
     });
     const remove = document.createElement("button");
     remove.className = "delete-note";
     remove.type = "button";
     remove.textContent = "Delete";
-    remove.addEventListener("click", () => saveNotes(readNotes().filter((item) => item.id !== note.id)));
+    remove.addEventListener("click", () => {
+      if (editingNoteId === note.id) resetNoteEditor();
+      saveNotes(readNotes().filter((item) => item.id !== note.id));
+    });
     actions.append(date, edit, remove);
     card.append(title, body, actions);
     list.append(card);
@@ -85,6 +98,8 @@ document.getElementById("note-form").addEventListener("submit", (event) => {
   event.target.reset();
   title.focus();
 });
+const noteCancelButton = document.getElementById("note-cancel-edit");
+noteCancelButton?.addEventListener("click", resetNoteEditor);
 renderNotes();
 
 const connectionStatus = document.getElementById("connection-status");
@@ -187,7 +202,7 @@ function renderProjects() {
   container.replaceChildren();
   const projects = readProjects();
   const projectCount = document.getElementById("project-count");
-  if (projectCount) projectCount.textContent = String(projects.length + 3);
+  if (projectCount) projectCount.textContent = String(projects.length + document.querySelectorAll("#page-projects .project-grid:not(#custom-projects) .project-card").length);
   projects.forEach((project) => {
     const card = document.createElement("article");
     card.className = "project-card";
@@ -630,9 +645,9 @@ function openGuidedLesson(id, article) {
   const go = document.createElement("button");
   go.type = "button";
   go.className = "primary-button";
-  go.textContent = guide[3] === "python" ? "Open Python Lab" : guide[3] === "web" ? "Open Web Lab" : "Open Safe Lab";
+  go.textContent = guide[3] === "python" ? "Open Python Lab" : guide[3] === "web" ? "Open Web Lab" : "Open Security Lessons";
   go.addEventListener("click", () => {
-    showPage(guide[3] === "python" ? "python-lab" : guide[3] === "web" ? "web-lab" : "lab");
+    showPage(guide[3] === "python" ? "python-lab" : guide[3] === "web" ? "web-lab" : "security");
   });
   actions.append(copy, go);
   const note = document.createElement("p");
