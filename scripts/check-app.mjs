@@ -51,6 +51,8 @@ for (const file of ["./index.html", "./app.js", "./python-worker.js", "./login-v
   if (!sw.includes('"' + file + '"')) fail("Service worker precache list is missing " + file);
 }
 
+if (!sw.includes('/\\\\.(?:html|css|js)$/i')) fail("Service worker must use a correctly escaped extension matcher for fresh app code.");
+
 
 // Catch broken learning content and duplicate HTML IDs before deployment.
 const appJs = readFileSync(join(appDir, "app.js"), "utf8");
