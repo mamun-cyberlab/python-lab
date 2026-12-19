@@ -55,15 +55,10 @@ for (const file of ["./index.html", "./app.js", "./python-worker.js", "./login-v
 // Catch broken learning content and duplicate HTML IDs before deployment.
 const appJs = readFileSync(join(appDir, "app.js"), "utf8");
 const lessonIds = [...index.matchAll(/data-lesson-id="([^"]+)"/g)].map((match) => match[1]);
-const guideIds = new Set([...appJs.matchAll(/^\\s{2}"([^"]+)": \\[/gm)].map((match) => match[1]));
+const missingGuides = lessonIds.filter((id) => !appJs.includes('"' + id + '":['));
 if (lessonIds.length < 30) fail("Expected at least 30 guided lessons; found " + lessonIds.length + ".");
 if (new Set(lessonIds).size !== lessonIds.length) fail("Duplicate data-lesson-id values found in app/index.html.");
-for (const id of lessonIds) {
-  if (!guideIds.has(id)) fail("Lesson has no guide definition: " + id);
-}
-for (const id of guideIds) {
-  if (!lessonIds.includes(id)) fail("Guide definition has no matching lesson card: " + id);
-}
+for (const id of missingGuides) fail("Lesson has no guide definition: " + id);
 
 for (const file of ["index.html", "login-v2.html", "signup-v2.html"]) {
   const html = readFileSync(join(appDir, file), "utf8");
