@@ -124,7 +124,7 @@ function getCompletedLessons() {
 }
 function updateLearningProgress() {
   const total = document.querySelectorAll("[data-lesson-id]").length;
-  const completed = getCompletedLessons();
+  const completed = getCompletedLessons().filter((id) => [...document.querySelectorAll("[data-lesson-id]")].some((button) => button.dataset.lessonId === id));
   document.querySelectorAll("[data-lesson-id]").forEach((button) => {
     const done = completed.includes(button.dataset.lessonId);
     button.textContent = done ? "Completed ✓" : "Mark complete";
@@ -494,6 +494,124 @@ if (webHtmlCode && webPreviewFrame) {
   });
   runWebPreview();
 }
+
+
+
+// Guided lessons: every roadmap item opens a complete study panel with an example and task.
+const lessonGuides = {
+"py-start":["Python executes instructions from top to bottom. print() displays text; comments beginning with # are ignored.","print('Hello, Mamun!')\n# This is a comment\nprint('Welcome to Python')","Change the program so it prints your own welcome message.","python"],
+"py-variables":["A variable is a named place to keep a value. Strings contain text, integers are whole numbers, floats are decimals, and booleans are True or False.","name = 'Mamun'\nage = 25\nheight = 1.72\nis_learning = True\nprint(name, age, height, is_learning)","Create name, age and city variables, then print them.","python"],
+"py-input":["input() reads text from the user. Convert numeric text with int() or float() before doing arithmetic.","name = input('Your name: ')\nage = int(input('Your age: '))\nprint('Hello', name)\nprint('Next year:', age + 1)","Ask for two numbers and print their sum.","python"],
+"py-operators":["Operators perform calculations and comparisons. and/or combine conditions; == compares values while = assigns a value.","a = 12\nb = 5\nprint(a + b, a - b, a * b, a / b)\nprint(a > b)\nprint(a > 10 and b < 10)","Calculate the area of a rectangle using length * width.","python"],
+"py-conditions":["if/elif/else chooses which block runs. A colon starts a block and indentation groups its statements.","age = 25\nif age < 18:\n    print('Under 18')\nelif age <= 60:\n    print('Allowed')\nelse:\n    print('Senior')","Test ages 15, 25 and 65. Change the conditions and compare results.","python"],
+"py-loops":["A for loop repeats over a sequence. range(1, 4) produces 1, 2, 3. break exits; continue skips to the next turn.","for number in range(1, 6):\n    print(number)\n\nfor number in range(1, 6):\n    if number == 3:\n        continue\n    print('Value:', number)","Print the 5 times table from 1 to 10. Avoid an endless while loop.","python"],
+"py-collections":["Lists are ordered and editable; tuples are ordered and fixed; dictionaries store key/value pairs.","skills = ['Python', 'HTML', 'CSS']\nskills.append('JavaScript')\nprofile = {'name': 'Mamun', 'age': 25}\nprint(skills[0])\nprint(profile['name'])","Create a list of three favourite topics and print each with a for loop.","python"],
+"py-functions":["Functions package reusable instructions. Parameters receive input and return sends a result back to the caller.","def add(a, b):\n    return a + b\n\nresult = add(7, 5)\nprint(result)","Write a function that converts minutes to seconds.","python"],
+"py-files":["Use try/except to handle expected errors. Files should be opened with with so Python closes them automatically.","try:\n    number = int('25')\n    print(number)\nexcept ValueError:\n    print('Please enter a whole number')\n\n# File example for a normal Python environment:\n# with open('notes.txt', 'w') as file:\n#     file.write('My study note')","Handle a ValueError when converting the text 'hello' to an integer.","python"],
+"py-project":["A mini project combines input, variables, conditions, loops and functions. Build a small quiz, test normal and unusual inputs, then improve it.","score = 0\nanswer = input('What does print() do? ')\nif answer.strip().lower() == 'displays text':\n    score += 1\nprint('Score:', score, '/ 1')","Add two questions and show a final score. Test correct and incorrect answers.","python"],
+"web-html":["HTML gives a page its structure. Elements use opening and closing tags; semantic elements describe the meaning of content.","<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>My page</title></head>\n<body>\n  <h1>My profile</h1>\n  <p>I am learning web development.</p>\n  <a href=\"https://example.com\">Example link</a>\n</body>\n</html>","Create a profile page with a heading, paragraph and link.","web"],
+"web-forms":["Forms collect information. Connect each label to an input with matching for/id values; required asks the browser to check that a value exists.","<form>\n  <label for=\"email\">Email</label>\n  <input id=\"email\" name=\"email\" type=\"email\" required>\n  <button type=\"submit\">Send</button>\n</form>","Add a name field and a required email field to a signup form.","web"],
+"web-css":["CSS controls appearance. A selector chooses elements; declarations use property: value; and braces group the rules.","body { font-family: Arial, sans-serif; }\nh1 { color: seagreen; }\n.card { padding: 20px; border: 1px solid #ccc; border-radius: 12px; }","Style your profile heading and add spacing around a card.","web"],
+"web-layout":["The box model is content + padding + border + margin. Flexbox and Grid arrange items; media queries adapt layouts to screen width.",".container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }\n* { box-sizing: border-box; }\n@media (max-width: 600px) {\n  .container { grid-template-columns: 1fr; }\n}","Make a two-column layout become one column on a narrow screen.","web"],
+"web-js":["JavaScript adds behaviour. Use const for values that are not reassigned, let for changing values, and === for strict comparison.","const name = 'Mamun';\nlet score = 0;\nscore = score + 1;\nif (score === 1) {\n  console.log('Hello ' + name);\n}","Write a function that accepts two numbers and returns their total.","web"],
+"web-dom":["The DOM is the browser's object model of a page. Select an element, listen for an event and update textContent safely.","const button = document.querySelector('#hello');\nbutton.addEventListener('click', () => {\n  document.querySelector('#message').textContent = 'Button clicked!';\n});","Create a button that changes a paragraph when clicked.","web"],
+"web-project":["A web project combines structure, styling and behaviour. Test links, forms, keyboard navigation, mobile widths and the browser console.","<main>\n  <h1>My portfolio</h1>\n  <p>Projects and learning notes.</p>\n  <button id=\"show\">Show message</button>\n  <p id=\"result\"></p>\n</main>\n<script>\ndocument.querySelector('#show').onclick = () => {\n  document.querySelector('#result').textContent = 'It works!';\n};\n</script>","Build a one-page portfolio and test it at desktop and mobile widths.","web"],
+"sec-os":["Protect devices with updates, screen locks, standard user accounts, least privilege and tested backups. A process is a running program; permissions control access.","# Safe checks on your own computer:\n# Windows: Settings > Windows Update\n# Review installed apps and remove what you do not use.\n# Keep a separate backup of important files.","Write down your device update status and where your backup is stored.","security"],
+"sec-network":["An IP address identifies a network interface. Private addresses are used inside local networks; DNS maps names to addresses; ports identify services.","# Read-only commands on your own device:\n# Windows: ipconfig\n# Termux/Linux: ip addr\n# DNS lookup: nslookup example.com","Record your own device's local IP, router address and DNS provider. Do not scan networks you do not own.","security"],
+"sec-http":["HTTP is a request/response protocol. HTTPS protects traffic in transit using TLS. Common status codes include 200, 301, 404 and 500.","GET / HTTP/1.1\nHost: example.com\n\n# Example status meanings:\n# 200 OK | 301 Redirect | 404 Not Found","Explain why a login page should use HTTPS and what a 404 response means.","security"],
+"sec-auth":["Authentication checks who you are; authorization checks what you may do. Use unique passwords, a password manager and multi-factor authentication.","# Defensive account checklist:\n# 1. Use a unique long password\n# 2. Enable MFA\n# 3. Review active sessions\n# 4. Save recovery codes securely","Choose one important account and complete its security checklist without sharing secrets here.","security"],
+"sec-web":["Web security includes server-side validation, access checks, safe output encoding, secure cookies, updates and useful but non-revealing error messages.","// Safer text insertion in browser JavaScript:\nconst message = document.querySelector('#message');\nmessage.textContent = userSuppliedText;\n// Avoid inserting untrusted input with innerHTML.","Review one form in your own app: where is input validated and who can access the result?","security"],
+"sec-method":["Only test systems when you have explicit permission. Define the target, allowed methods, time window, test accounts, data handling and stop conditions before testing.","# Example lab scope:\n# Target: localhost test application\n# Owner: me\n# Allowed: normal manual testing\n# Excluded: public systems and real user data\n# Stop: unexpected impact or data exposure","Write a scope statement for a localhost-only practice app.","security"],
+"sec-project":["A defensive assessment records an asset, observation, impact, evidence and recommended fix. Prioritize practical risk and verify the fix afterwards.","# Finding template:\n# Title: Missing security header\n# Asset: My local test page\n# Evidence: Header absent in local response\n# Impact: Reduced browser protection\n# Fix: Configure and retest the header","Create a short report for one safe configuration improvement in your own lab.","security"],
+"cyber-ethics":["Cybersecurity work must be authorized. Confidentiality, integrity and availability are the core security goals; scope defines what is allowed.","# Permission checklist:\n# Owner approval: yes/no\n# Target: exact lab asset\n# Allowed tests: listed\n# Stop contact: documented","Write a clear permission statement for your own lab.","security"],
+"cyber-os":["Keep operating systems patched, remove unused accounts, use least privilege, enable device encryption where available and maintain backups.","# Defensive routine:\n# Check updates\n# Review user accounts\n# Enable screen lock\n# Verify backup restore","Make a weekly device-maintenance checklist.","security"],
+"cyber-network":["Understand local/private IPs, subnet masks, gateways, DHCP, DNS and common ports before troubleshooting or assessing a network.","# View your own network settings:\n# Windows: ipconfig /all\n# Linux/Termux: ip route\n# DNS: nslookup example.com","Draw a simple map of your own router, laptop and phone.","security"],
+"cyber-web":["HTTPS encrypts data in transit; cookies may hold session identifiers; security headers help browsers enforce safer behaviour.","# Inspect a site you own in browser DevTools:\n# Network > select document > Response Headers\n# Review HTTPS and security headers.","Check the response headers of your own local test app and note one improvement.","security"],
+"cyber-identity":["Use unique credentials and MFA. Password hashing stores a derived verifier rather than the original password; sessions should expire and be protected.","# Account review:\n# Unique password? MFA enabled?\n# Recovery method current?\n# Unknown sessions removed?","Complete an account review. Never paste passwords or recovery codes into the lab.","security"],
+"cyber-threats":["Phishing often uses urgency, unexpected attachments, mismatched domains or requests for secrets. Verify through a separate trusted channel.","# Pause before clicking:\n# Check sender and domain\n# Inspect unexpected links\n# Never share one-time codes\n# Report suspicious messages","List three warning signs from a fictional suspicious email.","security"],
+"cyber-securedev":["Validate input on the server, encode output for its context, enforce authorization on every protected action and keep dependencies updated.","// Treat user content as text:\nelement.textContent = submittedValue;\n// Validate expected length and format on the server too.","Review a form in your own project and list its validation and access controls.","security"],
+"cyber-response":["For an incident: recognize, contain safely, preserve evidence, recover from trusted backups, rotate affected credentials and document lessons.","# Home incident notes:\n# What happened and when?\n# Which device/account?\n# What was disconnected or secured?\n# Evidence preserved?\n# Recovery steps?","Draft a response checklist for a compromised personal account.","security"],
+"cyber-report":["A useful report is reproducible and respectful: state scope, observation, evidence, impact, severity, fix and retest result.","# Finding:\n# Summary:\n# Affected asset:\n# Evidence:\n# Impact:\n# Recommendation:\n# Retest:","Write one finding about a harmless issue in your own local lab.","security"]
+};
+
+const lessonPanel = document.createElement("section");
+lessonPanel.className = "guided-lesson-panel";
+lessonPanel.hidden = true;
+lessonPanel.setAttribute("aria-live", "polite");
+const progressPanel = document.querySelector("#page-learn .progress-panel");
+progressPanel?.after(lessonPanel);
+
+function openGuidedLesson(id, article) {
+  const guide = lessonGuides[id];
+  if (!guide) return;
+  const title = article.querySelector("b")?.textContent || "Study lesson";
+  const description = article.querySelector("p")?.textContent || "";
+  const task = guide[2];
+  lessonPanel.replaceChildren();
+  const head = document.createElement("div");
+  head.className = "guided-lesson-head";
+  const heading = document.createElement("div");
+  const eyebrow = document.createElement("span");
+  eyebrow.className = "eyebrow";
+  eyebrow.textContent = "LESSON WORKSPACE";
+  const h = document.createElement("h3");
+  h.textContent = title;
+  heading.append(eyebrow, h);
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "secondary-button";
+  close.textContent = "Close lesson";
+  close.addEventListener("click", () => { lessonPanel.hidden = true; });
+  head.append(heading, close);
+  const explainTitle = document.createElement("h4");
+  explainTitle.textContent = "Understand the concept";
+  const explain = document.createElement("p");
+  explain.textContent = guide[0] + " " + description;
+  const exampleTitle = document.createElement("h4");
+  exampleTitle.textContent = "Example";
+  const code = document.createElement("pre");
+  code.className = "guided-lesson-code";
+  code.textContent = guide[1];
+  const taskTitle = document.createElement("h4");
+  taskTitle.textContent = "Your practice task";
+  const taskText = document.createElement("p");
+  taskText.textContent = task;
+  const actions = document.createElement("div");
+  actions.className = "guided-lesson-actions";
+  const copy = document.createElement("button");
+  copy.type = "button";
+  copy.className = "secondary-button";
+  copy.textContent = "Copy example";
+  copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(guide[1]); copy.textContent = "Copied ✓"; }
+    catch { copy.textContent = "Select and copy the example"; }
+  });
+  const go = document.createElement("button");
+  go.type = "button";
+  go.className = "primary-button";
+  go.textContent = guide[3] === "python" ? "Open Python Lab" : guide[3] === "web" ? "Open Web Lab" : "Open Safe Lab";
+  go.addEventListener("click", () => {
+    showPage(guide[3] === "python" ? "python-lab" : guide[3] === "web" ? "web-lab" : "lab");
+  });
+  actions.append(copy, go);
+  const note = document.createElement("p");
+  note.className = "guided-lesson-note";
+  note.textContent = "Study the explanation, try the example, then complete the practice task. Mark this lesson complete only when you are comfortable with it.";
+  lessonPanel.append(head, explainTitle, explain, exampleTitle, code, taskTitle, taskText, actions, note);
+  lessonPanel.hidden = false;
+  lessonPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+document.querySelectorAll("[data-lesson-id]").forEach((button) => {
+  const article = button.closest(".lesson-item");
+  if (!article || article.querySelector(".open-lesson-button")) return;
+  const open = document.createElement("button");
+  open.type = "button";
+  open.className = "open-lesson-button";
+  open.textContent = "Open lesson";
+  open.addEventListener("click", () => openGuidedLesson(button.dataset.lessonId, article));
+  button.before(open);
+});
 
 // Show the initial page only after all page and Python-lab state is initialized.
 showPage(location.hash.slice(1) || "home");
