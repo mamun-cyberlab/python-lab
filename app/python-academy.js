@@ -279,13 +279,44 @@ function open(item) {
  const practiceHead=document.createElement("h4");practiceHead.textContent="Practical exercise";const practiceText=document.createElement("p");practiceText.textContent=practice[idx];detail.append(practiceHead,practiceText);
  const quizHead=document.createElement("h4");quizHead.textContent="Quick knowledge check";detail.append(quizHead);
  const quiz=document.createElement("div");quiz.className="academy-quiz";
- const question=document.createElement("p");question.textContent="Which approach is best when learning "+item.title+"?";quiz.append(question);
- const choices=["Copy code without understanding it.","Read the example, predict the result, run it, then test a changed input.","Use it on systems or data without checking permission."];
- const correct=1;let selected=-1;
- choices.forEach((choice,i)=>{const label=document.createElement("label");label.className="academy-choice";const radio=document.createElement("input");radio.type="radio";radio.name="academy-quiz-"+item.id;radio.value=String(i);radio.addEventListener("change",()=>{selected=i;});label.append(radio,document.createTextNode(choice));quiz.append(label);});
+ const quizBank = {
+ "Comments (#)": ["What does a Python comment do?", ["Runs a command","Adds an explanation that Python ignores","Creates a variable"], 1, "Comments explain code and are not executed."],
+ "Indentation": ["What does indentation define in Python?", ["Code blocks","A variable's data type","A comment"], 0, "Indentation groups statements into code blocks."],
+ "Print (print())": ["What is print() mainly used for?", ["Get keyboard input","Display output","Create a loop"], 1, "print() displays values in the output."],
+ "Input (input())": ["What type does input() return by default?", ["int","bool","str"], 2, "input() returns text; convert it when a number is needed."],
+ "Variables": ["Which statement assigns 25 to age?", ["age == 25","age = 25","25 = age"], 1, "A single = assigns a value to a variable."],
+ "Type Conversion": ["How can text '42' be converted to an integer?", ["int('42')","str(42)","bool('42')"], 0, "int() converts valid numeric text to an integer."],
+ "Comparison Operators": ["What does == check?", ["Assignment","Equality","Identity"], 1, "== compares values for equality; = assigns a value."],
+ "Logical Operators": ["Which operator is true only when both conditions are true?", ["or","not","and"], 2, "and requires both conditions to be true."],
+ "For Loop": ["What does range(1, 4) produce?", ["1, 2, 3, 4","1, 2, 3","0, 1, 2, 3"], 1, "The stop value 4 is excluded."],
+ "While Loop": ["What prevents a while loop from running forever?", ["Never changing the condition","Updating state so the condition can become False","Adding print()"], 1, "Update the loop state so its condition eventually becomes false."],
+ "Break": ["What does break do?", ["Skips one iteration","Exits the nearest loop","Restarts the program"], 1, "break exits the nearest enclosing loop."],
+ "Continue": ["What does continue do?", ["Ends the loop","Skips to the next iteration","Pauses Python"], 1, "continue skips the rest of the current iteration."],
+ "Lists": ["Which statement adds 'Linux' to a list named tools?", ["tools.add('Linux')","tools.append('Linux')","tools.push('Linux')"], 1, "append() adds one item to the end of a list."],
+ "Tuples": ["Which description of a tuple is correct?", ["Ordered and immutable","Unordered and mutable","Only stores numbers"], 0, "A tuple is ordered and cannot be changed after creation."],
+ "Sets": ["What is a key property of a set?", ["It allows duplicate values","It stores unique values","It uses numeric indexes"], 1, "Sets contain unique hashable values."],
+ "Dictionaries": ["How do you safely read a possibly missing key named 'name'?", ["record.get('name')","record.name()","record[?name]"], 0, "get() can return None or a fallback if the key is missing."],
+ "Functions": ["What does return do inside a function?", ["Prints automatically","Sends a value back to the caller","Repeats the function"], 1, "return ends the call and provides a result."],
+ "Lambda Functions": ["What is a lambda best suited for?", ["A short single-expression function","A complete application","Defining a class"], 0, "lambda creates a small anonymous function with one expression."],
+ "JSON Files": ["Which module handles JSON in Python?", ["csv","json","sqlite3"], 1, "The json module encodes and decodes JSON data."],
+ "Try": ["Which block handles an exception?", ["try","except","finally"], 1, "except handles an exception raised in the try block."],
+ "Classes": ["What is a class?", ["A blueprint for creating objects","A type of loop","A file format"], 0, "A class defines the attributes and behaviour its objects can have."],
+ "Virtual Environments": ["Why use a virtual environment?", ["To isolate project dependencies","To encrypt Python files","To speed up every program"], 0, "Virtual environments isolate packages for each project."],
+ "SQLite": ["What does sqlite3.connect(':memory:') create?", ["A remote database","An in-memory SQLite database","A CSV file"], 1, "The special :memory: database exists in memory for the connection."],
+ "Unit Testing": ["What is the purpose of a unit test?", ["Check a small unit of code automatically","Deploy a website","Install Python"], 0, "Unit tests verify expected behaviour of small pieces of code."],
+ "Hashing": ["Which statement about SHA-256 is correct?", ["It is a one-way hash function","It is reversible encryption","It hides a file by renaming it"], 0, "A cryptographic hash is designed to be one-way; it is not encryption."],
+ "Password Strength Checker": ["What should a practice password checker do with submitted passwords?", ["Save them for later","Print them to logs","Avoid storing them and assess locally"], 2, "Do not store or log passwords; use safe sample input in a local exercise."],
+ "Port Scanning (Authorized Labs)": ["Where may you run a port scan for practice?", ["Any public server","Only systems you own or have explicit permission to test","Random internet addresses"], 1, "Keep scans within an explicitly authorized scope."],
+ "Random Module": ["Which module is appropriate for security-sensitive random tokens?", ["random","secrets","math"], 1, "Use secrets for security-sensitive randomness, not random."]
+ };
+ const quizData=quizBank[item.title];
+ const question=document.createElement("p");question.textContent=quizData?quizData[0]:"Which approach is best when learning "+item.title+"?";quiz.append(question);
+ const choices=quizData?quizData[1]:["Copy code without understanding it.","Read the example, predict the result, run it, then test a changed input.","Use it on systems or data without checking permission."];
+ const correct=quizData?quizData[2]:1;let selected=-1;
+ choices.forEach((choice,i)=>{const label=document.createElement("label");label.className="academy-choice";const radio=document.createElement("input");radio.type="radio";radio.name="academy-quiz-"+item.id;radio.value=String(i);radio.addEventListener("change",()=>{selected=i;});label.append(radio,document.createTextNode(choice));quiz.append(label,document.createElement("br"));});
  const check=document.createElement("button");check.type="button";check.className="secondary-button";check.textContent="Check answer";
  const feedback=document.createElement("p");feedback.className="academy-quiz-feedback";feedback.setAttribute("aria-live","polite");
- check.addEventListener("click",()=>{feedback.textContent=selected<0?"Choose an answer first.":selected===correct?"Correct. Understanding and testing the code is the best way to learn.":"Not quite. The best answer is to understand, predict, run and test the example.";feedback.classList.toggle("is-correct",selected===correct);});
+ check.addEventListener("click",()=>{feedback.textContent=selected<0?"Choose an answer first.":selected===correct?"Correct. "+(quizData?quizData[3]:"Understanding and testing the code is the best way to learn."):"Not quite. "+(quizData?quizData[3]:"The best answer is to understand, predict, run and test the example.");feedback.classList.toggle("is-correct",selected===correct);});
  quiz.append(check,feedback);detail.append(quiz);
  const noteBox=document.createElement("p");noteBox.className="academy-tip";noteBox.textContent="Run the example in Python Practice Lab. Change the values and compare the output. The example is a level starter; the exercise asks you to apply this individual topic.";detail.append(noteBox);
  const actions=document.createElement("div");actions.className="academy-actions";
