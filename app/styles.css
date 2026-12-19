@@ -119,3 +119,6 @@
 .project-status:focus{outline:2px solid #3eac80;outline-offset:1px}
 .note-actions{gap:8px;flex-wrap:wrap}
 .note-actions .secondary-button{padding:5px 9px;font-size:10px}
+
+.note-form-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.note-form-actions #note-cancel-edit[hidden]{display:none}
