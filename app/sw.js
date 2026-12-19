@@ -1,5 +1,5 @@
-const CACHE_NAME = "mamun-cyber-lab-v12";
-const APP_FILES = ["./", "./index.html", "./styles.css", "./app.js", "./python-worker.js", "./manifest.webmanifest", "./icons/icon.svg"];
+const CACHE_NAME = "mamun-cyber-lab-v13";
+const APP_FILES = ["./", "./index.html", "./styles.css", "./app.js", "./python-worker.js", "./auth-v2.js", "./auth-session-v2.js", "./auth-pages-v2.js", "./login-v2.html", "./signup-v2.html", "./manifest.webmanifest", "./icons/icon.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_FILES)));
