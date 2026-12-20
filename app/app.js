@@ -1,3 +1,24 @@
+const languageKey = "mcl-language";
+const languageText = {"en":{"navHome":"Overview","navLearn":"Learning path","navPython":"Python centre","navPythonLab":"Python practice lab","navWeb":"Web development","navWebLab":"Web development lab","navSecurity":"Security basics","navNotes":"My notes","navProjects":"Projects","navLab":"Safe lab","workspace":"YOUR PERSONAL WORKSPACE","logout":"Logout","install":"＋ Install app","headHome":"Overview","headLearn":"Learning path","headPython":"Python Learning Centre","headPythonLab":"Python Practice Lab","headWeb":"Web Development Centre","headWebLab":"Web Development Lab","headSecurity":"Cybersecurity Basics","headNotes":"My notes","headProjects":"Projects","headLab":"Safe lab"},"bn":{"navHome":"মূলপাতা","navLearn":"শেখার পথ","navPython":"পাইথন কেন্দ্র","navPythonLab":"পাইথন অনুশীলন ল্যাব","navWeb":"ওয়েব ডেভেলপমেন্ট","navWebLab":"ওয়েব ডেভেলপমেন্ট ল্যাব","navSecurity":"সাইবার নিরাপত্তার ভিত্তি","navNotes":"আমার নোট","navProjects":"প্রজেক্টসমূহ","navLab":"নিরাপদ ল্যাব","workspace":"আপনার ব্যক্তিগত কর্মক্ষেত্র","logout":"লগ আউট","install":"＋ অ্যাপ ইনস্টল","headHome":"মূলপাতা","headLearn":"শেখার পথ","headPython":"পাইথন শেখার কেন্দ্র","headPythonLab":"পাইথন অনুশীলন ল্যাব","headWeb":"ওয়েব ডেভেলপমেন্ট কেন্দ্র","headWebLab":"ওয়েব ডেভেলপমেন্ট ল্যাব","headSecurity":"সাইবার নিরাপত্তার ভিত্তি","headNotes":"আমার নোট","headProjects":"প্রজেক্টসমূহ","headLab":"নিরাপদ ল্যাব"}};
+let currentLanguage = localStorage.getItem(languageKey) === "bn" ? "bn" : "en";
+function applyLanguage(language) {
+  currentLanguage = language === "bn" ? "bn" : "en";
+  localStorage.setItem(languageKey, currentLanguage);
+  document.documentElement.lang = currentLanguage;
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    const value = languageText[currentLanguage][element.dataset.i18n];
+    if (value) element.textContent = value;
+  });
+  const select = document.getElementById("language-select");
+  if (select) select.value = currentLanguage;
+  const headingKey = {home:"headHome",learn:"headLearn",python:"headPython","python-lab":"headPythonLab",web:"headWeb","web-lab":"headWebLab",security:"headSecurity",notes:"headNotes",projects:"headProjects",lab:"headLab"};
+  const activePage = document.querySelector(".page.active")?.id.replace("page-", "") || "home";
+  const heading = document.getElementById("page-heading");
+  if (heading) heading.textContent = languageText[currentLanguage][headingKey[activePage]] || "Mamun Cyber Lab";
+}
+document.getElementById("language-select")?.addEventListener("change", (event) => applyLanguage(event.target.value));
+applyLanguage(currentLanguage);
+
 const pages = ["home", "learn", "python", "python-lab", "web", "web-lab", "security", "notes", "projects", "lab"];
 const headingNames = { home: "Overview", learn: "Learning path", python: "Python Learning Centre", "python-lab": "Python Practice Lab", web: "Web Development Centre", "web-lab": "Web Development Lab", security: "Cybersecurity Basics", notes: "My notes", projects: "Projects", lab: "Safe lab" };
 const pageHeading = document.getElementById("page-heading");
@@ -6,7 +27,8 @@ function showPage(name) {
   if (!pages.includes(name)) name = "home";
   document.querySelectorAll(".page").forEach((page) => page.classList.toggle("active", page.id === "page-" + name));
   document.querySelectorAll(".nav-link").forEach((button) => button.classList.toggle("active", button.dataset.page === name));
-  pageHeading.textContent = headingNames[name];
+  const headingKey = {home:"headHome",learn:"headLearn",python:"headPython","python-lab":"headPythonLab",web:"headWeb","web-lab":"headWebLab",security:"headSecurity",notes:"headNotes",projects:"headProjects",lab:"headLab"};
+  pageHeading.textContent = languageText[currentLanguage][headingKey[name]] || headingNames[name];
   document.getElementById("sidebar").classList.remove("open");
   history.replaceState(null, "", "#" + name);
 }
