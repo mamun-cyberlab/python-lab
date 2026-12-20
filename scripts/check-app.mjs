@@ -48,7 +48,7 @@ const academy = readFileSync(join(appDir, "python-academy.js"), "utf8");
 for (const topic of ["Docstrings", "Keyword-only Arguments", "Closures", "Yield From", "Walrus Operator", "Environment Variables"]) {
   if (!academy.includes('"' + topic + '"')) fail("Python Academy is missing topic: " + topic);
 }
-if (!academy.includes("১৯৭টি topic") || !academy.includes("197 / 197 completed")) {
+if (!academy.includes("১৯৭টি topic") || !academy.includes("0 / 197 completed")) {
   fail("Python Academy topic count and progress summary must be updated to 197.");
 }
 console.log("OK: Python Academy expanded topics and progress summary");
