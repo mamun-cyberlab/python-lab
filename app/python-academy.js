@@ -362,7 +362,60 @@ function open(item) {
  "File Organizer":"from pathlib import Path\nfolder = Path('sample-files')\nif folder.is_dir():\n    for path in folder.iterdir():\n        if path.is_file():\n            print('Would organize:', path.name)\nelse:\n    print('Create a sample-files folder to practise.')"
  });
 
+
+ Object.assign(notes, {
+ "Installing Python":"Python can be installed from the official Python distribution for your operating system. On Windows, enable the option that adds Python to PATH when available, then verify with python --version. In this browser-based academy, you can still practise without installing anything by using the Python Practice Lab.",
+ "Python IDE / Code Editor":"A code editor helps you write and organize source files; an IDE adds features such as running, debugging and project management. Start with a simple editor, save files with the .py extension and run one small script before adding extensions.",
+ "Data Types":"Use type(value) to inspect an object's type. int, float, str and bool are common scalar types; list, tuple, set and dict store collections. Choose a type based on the operations and changes your program needs.",
+ "Strings (str)":"Strings are immutable, so methods such as upper(), lower(), strip(), replace() and split() return new strings rather than changing the original. Use indexing and slicing to read parts, and f-strings to format values.",
+ "Booleans (bool)":"Boolean values are exactly True and False. bool(value) applies truth-value testing: for example, an empty string and zero are false, while a non-empty string is true. Do not confuse the text 'False' with the Boolean False.",
+ "Dictionaries":"A dictionary maps unique hashable keys to values. Create one with braces, read with record[key], use get() for optional keys, and loop with for key, value in record.items(). Updating an existing key replaces its value.",
+ "Function Parameters":"Parameters are the names in a function definition; arguments are the actual values supplied by a caller. Give parameters meaningful names and keep the function focused on one task.",
+ "Arguments":"Arguments are the values passed when a function is called. Python supports positional and keyword arguments; use keyword arguments when they make a call easier to understand.",
+ "Default Arguments":"Default values are evaluated once when the function is defined. Avoid mutable defaults such as [] or {}; use None and create a fresh collection inside the function instead.",
+ "Inheritance":"A subclass inherits attributes and methods from a parent class. Use super() to call parent behaviour when extending it, and choose inheritance only when the child genuinely is a specialized kind of the parent.",
+ "SQLite":"SQLite runs locally and needs no separate database server. Use sqlite3.connect(':memory:') for a temporary practice database, create tables with SQL, and pass user values through ? placeholders rather than joining them into query strings.",
+ "CRUD Operations":"CRUD stands for Create, Read, Update and Delete. In SQL these commonly map to INSERT, SELECT, UPDATE and DELETE. Test changes with sample data, use parameter placeholders, and commit transactions when required.",
+ "REST API":"A REST API commonly represents resources using URLs and HTTP methods. GET reads, POST creates, PUT/PATCH updates and DELETE removes. A client should set timeouts, check status codes and validate the response schema.",
+ "Pytest":"pytest discovers tests commonly named test_*.py or functions named test_*. Keep tests small, use assert for expected results, and run pytest from the project's virtual environment.",
+ "Logging":"Use logging.getLogger(__name__) and levels such as debug(), info(), warning() and error(). Do not log passwords, access tokens or private data; log enough context to diagnose a problem without exposing secrets.",
+ "Git & GitHub":"A basic Git cycle is status, add, commit and push. Review git diff before committing, write a clear commit message, and keep secrets out of the repository. Git records project history; GitHub hosts and collaborates on repositories."
+ });
+ Object.assign(examples, {
+ "Installing Python":"# Verify the Python interpreter version in a terminal\nimport sys\nprint(sys.version)",
+ "Python IDE / Code Editor":"# Save this as hello.py in your editor\nmessage = 'My first saved Python file'\nprint(message)",
+ "Data Types":"values = [25, 3.14, 'Python', True, None]\nfor value in values:\n    print(value, '->', type(value).__name__)",
+ "Strings (str)":"name = '  mamun cyber lab  '\nclean_name = name.strip().title()\nprint(clean_name)\nprint(f'Welcome to {clean_name}!')",
+ "Booleans (bool)":"age = 25\nis_adult = age >= 18\nprint(is_adult)\nprint(bool('Python'), bool(''))",
+ "Dictionaries":"student = {'name': 'Mamun', 'age': 25}\nprint(student.get('name', 'Unknown'))\nstudent['course'] = 'Python'\nfor key, value in student.items():\n    print(key, ':', value)",
+ "Function Parameters":"def introduce(name, course):\n    return f'{name} is learning {course}.'\n\nprint(introduce('Mamun', 'Python'))",
+ "Arguments":"def profile(name, age):\n    print(f'{name} is {age}.')\n\nprofile('Mamun', 25)\nprofile(age=25, name='Mamun')",
+ "Default Arguments":"def welcome(name, greeting='Hello'):\n    return f'{greeting}, {name}!'\n\nprint(welcome('Mamun'))\nprint(welcome('Mamun', greeting='Welcome'))",
+ "Inheritance":"class LabTool:\n    def __init__(self, name):\n        self.name = name\n\nclass PythonTool(LabTool):\n    def describe(self):\n        return f'{self.name} is ready for Python practice.'\n\nprint(PythonTool('Code editor').describe())",
+ "SQLite":"import sqlite3\nwith sqlite3.connect(':memory:') as db:\n    db.execute('CREATE TABLE learners (name TEXT, age INTEGER)')\n    db.execute('INSERT INTO learners VALUES (?, ?)', ('Mamun', 25))\n    row = db.execute('SELECT name, age FROM learners').fetchone()\n    print(row)",
+ "CRUD Operations":"import sqlite3\ndb = sqlite3.connect(':memory:')\ndb.execute('CREATE TABLE notes (id INTEGER PRIMARY KEY, text TEXT)')\ndb.execute('INSERT INTO notes(text) VALUES (?)', ('Learn Python',))\ndb.execute('UPDATE notes SET text = ? WHERE id = ?', ('Practise Python', 1))\nprint(db.execute('SELECT * FROM notes').fetchall())\ndb.close()",
+ "REST API":"# Illustrative HTTP client pattern; install requests in your environment first\n# response = requests.get('https://example.com/api/items', timeout=10)\n# response.raise_for_status()\n# data = response.json()\n# Validate data before using it.",
+ "Pytest":"# Save in test_math.py and run: pytest -q\ndef add(a, b):\n    return a + b\n\ndef test_add_two_numbers():\n    assert add(2, 3) == 5",
+ "Logging":"import logging\nlogging.basicConfig(level=logging.INFO, format='%(levelname)s: %(message)s')\nlogger = logging.getLogger(__name__)\nlogger.info('Python Academy practice started')",
+ "Git & GitHub":"# Run these commands in your project folder\n# git status\n# git diff\n# git add app/\n# git commit -m \"Improve Python Academy lessons\"\n# git push"
+ });
+ const practiceByTopic = {
+ "Variables":"Create name, age and course variables. Print them in one sentence, then change age and run the code again. Explain the difference between = and ==.",
+ "Strings (str)":"Create a sentence with extra spaces. Use strip(), title() and an f-string to display a clean welcome message.",
+ "Dictionaries":"Create a learner dictionary with name, age and course. Add one new key, safely read a missing key with get(), and print every key-value pair.",
+ "Function Parameters":"Write a function that accepts a learner name and course, returns a sentence, and test it with three different learners.",
+ "Default Arguments":"Write a greeting function with a default greeting. Call it once with the default and once with a custom keyword argument.",
+ "SQLite":"Create an in-memory SQLite table, insert two fictional learner records with placeholders, and retrieve them with SELECT.",
+ "CRUD Operations":"Use a temporary in-memory database to perform INSERT, SELECT, UPDATE and DELETE. Verify the table after each operation.",
+ "REST API":"Describe a GET request and a POST request. In a sample client, add a timeout and explain why a response status must be checked.",
+ "Pytest":"Write one function and at least two tests: one normal case and one boundary case. Run them with pytest when a local Python environment is available.",
+ "Git & GitHub":"Use git status and git diff to inspect a small change, then write a clear commit message. Never add credentials or tokens."
+ };
+ practice.splice(0, practice.length, ...practice.map((fallback, i) => fallback));
+
  const pre=document.createElement("pre");pre.className="academy-code";pre.textContent=examples[item.title] || syntax[idx];detail.append(sh,pre);
+ const specificPractice = practiceByTopic[item.title];
+ if (specificPractice) practiceText.textContent = specificPractice;
  const practiceHead=document.createElement("h4");practiceHead.textContent="Practical exercise";const practiceText=document.createElement("p");practiceText.textContent=practice[idx];detail.append(practiceHead,practiceText);
  const quizHead=document.createElement("h4");quizHead.textContent="Quick knowledge check";detail.append(quizHead);
  const quiz=document.createElement("div");quiz.className="academy-quiz";
@@ -429,6 +482,23 @@ function open(item) {
  "Password Generator":["Which module should generate security-sensitive random choices?",["random","secrets","math"],1,"secrets is designed for security-sensitive random values."],
  "Student Management System":["What is a dictionary useful for in this project?",["Mapping student IDs to records","Changing Python syntax","Scanning a network"],0,"A dictionary can map a unique student ID to that student's record."],
  "File Organizer":["What is a safe first step before moving many files?",["Preview actions on a sample folder","Delete all files first","Run on the whole drive immediately"],0,"Preview and test on a temporary sample directory before making changes."]
+ });
+
+
+ Object.assign(quizBank, {
+ "Strings (str)":["Which statement about Python strings is correct?",["Strings can be changed in place","Strings are immutable","Strings only contain letters"],1,"Strings are immutable; methods such as upper() return a new string."],
+ "Booleans (bool)":["Which value is the Boolean false?",["'False'","0.0","False"],2,"False is a Boolean value; the string 'False' is text and is truthy."],
+ "Dictionaries":["Which expression safely reads an optional name key?",["record.get('name')","record.name","record[?name]"],0,"get() returns a default when the key is absent instead of raising KeyError."],
+ "Function Parameters":["In def greet(name), what is name?",["An argument","A parameter","A return value"],1,"name is a parameter in the function definition."],
+ "Arguments":["In greet('Mamun'), what is 'Mamun'?",["An argument","A parameter","A decorator"],0,"The supplied value 'Mamun' is an argument."],
+ "Default Arguments":["Why avoid a list as a default parameter value?",["It is always empty","The same mutable object can be reused across calls","Lists cannot be parameters"],1,"Default values are created once when the function is defined."],
+ "Inheritance":["What does a subclass inherit?",["Only comments","Attributes and methods from its parent","The operating system"],1,"Inheritance lets a child class reuse and extend parent behaviour."],
+ "SQLite":["Which Python module provides built-in SQLite support?",["sqlite3","json","pathlib"],0,"sqlite3 is included in the Python standard library."],
+ "CRUD Operations":["Which SQL command reads records?",["INSERT","SELECT","DELETE"],1,"SELECT retrieves records from a table."],
+ "REST API":["Which HTTP method is commonly used to retrieve a resource?",["GET","DELETE","PATCH"],0,"GET is commonly used to read a resource."],
+ "Pytest":["What is a common pytest test function name?",["check_add()","test_add()","run_add()"],1,"pytest discovers functions whose names begin with test_."],
+ "Logging":["Which information should never be written to application logs?",["A general startup message","A password or access token","A non-sensitive error code"],1,"Logs should not expose credentials or private information."],
+ "Git & GitHub":["Which command shows changed files and the working-tree state?",["git status","git delete","git launch"],0,"git status summarizes staged, unstaged and untracked changes."]
  });
 
  const quizData=quizBank[item.title];
