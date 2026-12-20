@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#08111f">
   <meta name="description" content="Mamun Cyber Lab — a personal space to learn programming and practice cybersecurity safely.">
   <title>Mamun Cyber Lab</title>
-  <script>try{const s=JSON.parse(sessionStorage.getItem("mcl_demo_session_v2")||"null");if(!s||!s.email||!s.name)location.replace("./login-v2.html");}catch(e){location.replace("./login-v2.html");}</script>
+  <script>try{const s=JSON.parse(sessionStorage.getItem("mcl_demo_session_v2")||"null");const a=JSON.parse(localStorage.getItem("mcl_demo_account_v2")||"null");const age=Date.now()-s?.createdAt;if(!s||!a||!s.email||!s.name||s.email!==a.email||s.name!==a.name||!Number.isFinite(age)||age<0||age>43200000)location.replace("./login-v2.html");}catch(e){location.replace("./login-v2.html");}</script>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
