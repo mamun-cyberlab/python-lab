@@ -291,22 +291,6 @@ function open(item) {
  "Password Generator":"A password generator creates random passwords for user-controlled accounts. Use the secrets module for security-sensitive randomness and never print or store generated passwords in shared logs.",
  "Student Management System":"A student management project stores sample student records and supports adding, searching and updating them. Validate fields and use a dictionary or a small SQLite database.",
  "File Organizer":"A file organizer sorts files by type into folders. Test first on a temporary sample directory, preview planned moves and never overwrite existing files without an explicit policy."
- Object.assign(notes, {
- "Introduction to Python":"Python is a general-purpose programming language known for readable syntax. It is used for automation, web services, data work, testing and defensive security tools. Start by writing small scripts and reading the output.",
- "Installing Python":"Install Python from the official distribution for your operating system, then verify it with python --version (or python3 --version). Use a virtual environment for each project and avoid changing system Python files.",
- "Python IDE / Code Editor":"A code editor helps you write, navigate and debug source files. Save a file with a .py extension and learn to run it explicitly from a terminal.",
- "Python Syntax":"Syntax is the set of rules that makes Python code valid. Statements, names, colons, quotes and indentation matter; read SyntaxError messages carefully and fix the first reported issue.",
- "Variables":"A variable name refers to a value. Assignment uses one equals sign (=), while == compares values. Choose descriptive names such as student_age.",
- "Constants":"Python has no enforced constant keyword. By convention, uppercase names such as MAX_ATTEMPTS signal values that should not be reassigned.",
- "Data Types":"A data type describes what a value represents and which operations are supported. Common built-ins include int, float, str, bool, list, tuple, dict, set and NoneType; inspect a value with type().",
- "Numbers (int, float, complex)":"int represents whole numbers, float represents floating-point values, and complex represents numbers with real and imaginary parts. Floating-point arithmetic can have rounding effects.",
- "Strings (str)":"A string is immutable text written with quotes. Access characters by index, combine text with f-strings, and use methods such as strip(), lower() and replace() to create transformed strings.",
- "Booleans (bool)":"Boolean values are True and False and are used in conditions. Comparisons produce booleans; empty strings and zero are falsey, while non-empty strings are truthy.",
- "If Statement":"An if statement runs its indented block only when its condition is true. The colon begins the block and consistent indentation defines which statements belong to it.",
- "If-Else":"if-else chooses between two paths: the if block runs when the condition is true, otherwise the else block runs. Keep each branch focused on one clear outcome.",
- "If-Elif-Else":"Use elif to test additional conditions in order. Python runs the first matching branch and skips the remaining branches; place more specific conditions before broader ones.",
- "Nested If":"A nested if is an if statement inside another conditional block. Use it when a second decision depends on the first, but consider combining conditions when that improves readability."
- });
  });
 
  const note=notes[item.title] || item.title+" is part of "+item.levelName+". "+descriptions[idx]+" Study its purpose, the inputs it accepts, the result or behaviour it produces, and how it interacts with nearby Python concepts. Compare it with similar tools before choosing it in a program.";
@@ -414,55 +398,6 @@ function open(item) {
  "Pytest":"# Save in test_math.py and run: pytest -q\ndef add(a, b):\n    return a + b\n\ndef test_add_two_numbers():\n    assert add(2, 3) == 5",
  "Logging":"import logging\nlogging.basicConfig(level=logging.INFO, format='%(levelname)s: %(message)s')\nlogger = logging.getLogger(__name__)\nlogger.info('Python Academy practice started')",
  "Git & GitHub":"# Run these commands in your project folder\n# git status\n# git diff\n# git add app/\n# git commit -m \"Improve Python Academy lessons\"\n# git push"
- Object.assign(examples, {
- "Introduction to Python":"message = 'Hello, Python!'
-print(message)",
- "Installing Python":"import sys
-print(sys.version)",
- "Python IDE / Code Editor":"# Save this file as hello.py
-print('Run this file from your terminal')",
- "Python Syntax":"name = 'Mamun'
-if name:
-    print(f'Hello, {name}')",
- "Variables":"student_name = 'Mamun'
-student_age = 25
-print(student_name, student_age)",
- "Constants":"MAX_ATTEMPTS = 5
-print(f'Maximum attempts: {MAX_ATTEMPTS}')",
- "Data Types":"values = [25, 3.5, 'Python', True, None]
-for value in values:
-    print(value, type(value).__name__)",
- "Numbers (int, float, complex)":"whole = 7
-price = 2.5
-number = 2 + 3j
-print(whole, price, number)",
- "Strings (str)":"name = 'Mamun'
-print(name.upper())
-print(f'Welcome, {name}!')",
- "Booleans (bool)":"is_ready = True
-has_error = False
-print(is_ready and not has_error)",
- "If Statement":"age = 25
-if age >= 18:
-    print('Adult')",
- "If-Else":"score = 72
-if score >= 50:
-    print('Pass')
-else:
-    print('Try again')",
- "If-Elif-Else":"score = 82
-if score >= 80:
-    print('Grade A')
-elif score >= 60:
-    print('Grade B')
-else:
-    print('Keep practising')",
- "Nested If":"age = 25
-has_permission = True
-if age >= 18:
-    if has_permission:
-        print('Access allowed')"
- });
  });
  const practiceByTopic = {
  "Variables":"Create name, age and course variables. Print them in one sentence, then change age and run the code again. Explain the difference between = and ==.",
