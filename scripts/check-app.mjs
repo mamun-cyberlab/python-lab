@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 
 const root = process.cwd();
 const appDir = resolve(root, "app");
-const jsFiles = ["app.js", "python-worker.js", "auth-v2.js", "auth-pages-v2.js", "auth-session-v2.js"];
+const jsFiles = ["app.js", "python-worker.js", "auth-v2.js", "auth-pages-v2.js", "auth-session-v2.js", "python-academy.js"];
 let failures = 0;
 
 function fail(message) {
