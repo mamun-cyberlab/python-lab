@@ -1,6 +1,18 @@
 (() => {
 "use strict";
 const raw = [["Python Fundamentals","Learn Python's building blocks: syntax, values, names, input and operators.",["Introduction to Python","Installing Python","Python IDE / Code Editor","Python Syntax","Comments (#)","Indentation","Print (print())","Input (input())","Variables","Constants","Data Types","Type Conversion","Numbers (int, float, complex)","Strings (str)","Booleans (bool)","None Type","Operators","Arithmetic Operators","Comparison Operators","Logical Operators","Assignment Operators","Membership Operators","Identity Operators","Bitwise Operators"]],["Conditions & Loops","Control program decisions and repeat work safely using conditions and loops.",["If Statement","If-Else","If-Elif-Else","Nested If","For Loop","While Loop","Nested Loop","Break","Continue","Pass","Range()","Loop Else","List Comprehension","Match-Case"]],["Data Structures","Store, organize, search and transform related values using Python collections.",["Lists","List Methods","Tuples","Tuple Methods","Sets","Set Methods","Dictionaries","Dictionary Methods","Nested Lists","Nested Dictionaries","Unpacking","Slicing","Indexing","Iterables","Iterators","Generators","Yield From"]],["Functions","Create reusable programs, pass information into functions and return results.",["Functions","Def Keyword","Docstrings","Function Parameters","Arguments","Positional Arguments","Keyword Arguments","Default Arguments","Keyword-only Arguments","*args","**kwargs","Return Statement","Lambda Functions","Recursive Functions","Closures","Scope (Local & Global)","Higher-Order Functions","Map()","Filter()","Reduce()","Decorators"]],["File Handling","Read, create, update and safely organize data stored in files and folders.",["File Handling","Open()","Read()","Readline()","Readlines()","Write()","Append()","Close()","With Statement","Text Files","CSV Files","JSON Files","Binary Files","File & Directory Management","pathlib Module"]],["Errors & Exceptions","Recognize errors, handle exceptional situations and make programs fail safely.",["Errors","Syntax Errors","Runtime Errors","Exceptions","Try","Except","Else","Finally","Raise","Custom Exceptions","Assertions"]],["Object-Oriented Programming","Model real-world concepts with classes and objects, and reuse behaviour safely.",["Classes","Objects","Attributes","Methods","Constructor (__init__)","Self","Inheritance","Multiple Inheritance","Encapsulation","Polymorphism","Abstraction","Method Overriding","Class Methods","Static Methods","Properties","Magic Methods","Dataclasses"]],["Advanced Python","Explore reusable modules, typing, asynchronous work and Python runtime concepts.",["Modules","Packages","Import","Virtual Environments","Pip","Regular Expressions (Regex)","Itertools","Collections","Date & Time","Random Module","Math Module","Statistics","Type Hints","Walrus Operator","Environment Variables","Async Programming","Await","Threading","Multiprocessing","Memory Management","Context Managers","Metaclasses"]],["Database & APIs","Connect programs to databases and web services, and build documented APIs.",["SQL Basics","SQLite","Database Connection","CRUD Operations","SQL Queries","REST API","HTTP Requests","JSON API","Requests Library","API Authentication","Flask","Django","FastAPI"]],["Testing & Development","Build maintainable software with tests, debugging, version control and deployment.",["Debugging","Unit Testing","Pytest","Unittest","Logging","Code Formatting","PEP 8","Type Checking","Git & GitHub","Project Structure","Documentation","Deployment"]],["Cybersecurity with Python","Use Python for defensive automation in systems and networks you own or are authorized to test.",["Python for Cybersecurity","Socket Programming","TCP / UDP","IP Address Handling","DNS Lookup","Port Scanning (Authorized Labs)","Network Programming","HTTP Security","Password Strength Checker","Hashing","Encryption & Decryption","Cryptography","File Integrity Checker","Log Analyzer","Basic Malware Analysis","Secure Coding","Vulnerability Assessment","Ethical Hacking Automation"]],["Practical Projects","Combine the concepts into useful beginner, intermediate and defensive lab projects.",["Calculator","Number Guessing Game","To-Do List","Password Generator","Password Strength Checker","Student Management System","File Organizer","Web Scraper","Weather App","Chat Application","Network Scanner","Security Log Analyzer","Personal Cybersecurity Toolkit"]]];
+const academyIsBangla = () => localStorage.getItem("mcl-language") === "bn";
+const academyBnLevels = ["পাইথনের মৌলিক বিষয়","শর্ত ও লুপ","ডেটা স্ট্রাকচার","ফাংশন","ফাইল ব্যবস্থাপনা","এরর ও এক্সেপশন","অবজেক্ট-ওরিয়েন্টেড প্রোগ্রামিং","অ্যাডভান্সড পাইথন","ডেটাবেস ও API","টেস্টিং ও ডেভেলপমেন্ট","পাইথন দিয়ে সাইবার নিরাপত্তা","বাস্তব প্রজেক্ট"];
+const academyBnDescriptions = [
+"Python-এর syntax, value, variable, input ও operator-এর ভিত্তি শিখুন।","শর্ত ও লুপ দিয়ে প্রোগ্রামের সিদ্ধান্ত এবং পুনরাবৃত্তি নিয়ন্ত্রণ করুন।","তথ্য সংরক্ষণ, খোঁজা ও পরিবর্তনের জন্য Python collection শিখুন।","পুনরায় ব্যবহারযোগ্য function তৈরি, input দেওয়া এবং result ফেরত দেওয়া শিখুন।","ফাইল নিরাপদে পড়া, লেখা ও পরিচালনা শিখুন।","প্রোগ্রামের ভুল শনাক্ত ও নিরাপদে সামলানো শিখুন।","Class ও object দিয়ে গুছানো এবং পুনরায় ব্যবহারযোগ্য কোড লিখুন।","Python-এর module, typing, async ও runtime-এর উন্নত বিষয় শিখুন।","Database ও web service-এর সঙ্গে নিরাপদে তথ্য আদান-প্রদান শিখুন।","পরীক্ষা, debugging, version control ও deployment অনুশীলন করুন।","শুধু নিজের বা অনুমতিপ্রাপ্ত lab-এ defensive security অনুশীলন করুন।","ছোট ছোট project বানিয়ে শেখা বিষয়গুলো কাজে লাগান।"
+];
+const academyBnObjectives = [
+"শেষে বিষয়টি নিজের ভাষায় ব্যাখ্যা করতে, code-এ চিনতে এবং ছোট উদাহরণ লিখতে পারবেন।","শেষে সঠিকভাবে condition বা loop লিখে স্বাভাবিক ও edge case পরীক্ষা করতে পারবেন।","শেষে উপযুক্ত data structure বেছে নিয়ে value access ও পরিবর্তন করতে পারবেন।","শেষে reusable function লিখে বিভিন্ন input দিয়ে পরীক্ষা করতে পারবেন।","শেষে ফাইলের কাজ করে resource নিরাপদে বন্ধ করতে পারবেন।","শেষে error শনাক্ত করে উপযুক্ত message দেখাতে পারবেন।","শেষে class ও object-এর সম্পর্ক ব্যাখ্যা করে উদাহরণ তৈরি করতে পারবেন।","শেষে feature-এর basic interface ব্যবহার ও উপযুক্ত ক্ষেত্র চিহ্নিত করতে পারবেন।","শেষে structured data নিরাপদে আদান-প্রদান ও error handle করতে পারবেন।","শেষে repeatable check দিয়ে কাজ যাচাই করতে পারবেন।","শেষে অনুমোদিত scope-এর ভেতরে technique ব্যবহার করতে পারবেন।","শেষে একটি ছোট working project ও test note তৈরি করতে পারবেন।"
+];
+const academyBnPractice = [
+"এই topic নিয়ে একটি ছোট Python file লিখুন। দুটি value বদলে run করুন এবং ফলাফল লিখুন।","এই concept দিয়ে ছোট program লিখুন। স্বাভাবিক, সীমান্তবর্তী ও ভুল input পরীক্ষা করুন।","কমপক্ষে পাঁচটি value-র collection তৈরি করে access বা process করুন।","নিজের lab-সংশ্লিষ্ট reusable function লিখে তিনটি input দিয়ে পরীক্ষা করুন।","একটি sample file তৈরি করে কাজটি করুন এবং file content যাচাই করুন।","ছোট ও নিরাপদ উদাহরণে error তৈরি করে handle করুন এবং output ব্যাখ্যা করুন।","Student বা LabTool-এর মতো একটি class তৈরি করে object পরীক্ষা করুন।","একটি ছোট experiment চালিয়ে ফলাফল পর্যবেক্ষণ করুন।","শুধু sample বা local data ব্যবহার করুন এবং invalid response handle করুন।","নিজের ছোট script-এ practice প্রয়োগ করে কীভাবে যাচাই করেছেন লিখুন।","শুধু localhost বা অনুমোদিত lab-এ পরীক্ষা করুন; scope লিখে রাখুন।","ছোট project বানান, পরীক্ষা করুন এবং README-তে ব্যাখ্যা লিখুন।"
+];
+const academyUi = (en,bn) => academyIsBangla() ? bn : en;
 const storageKey = "mclPythonAcademyProgressV1";
 const root = document.querySelector("#page-python");
 if (!root) return;
@@ -71,11 +83,11 @@ try { const saved = JSON.parse(localStorage.getItem(storageKey) || "[]"); if (Ar
 const intro = root.querySelector(".page-intro");
 if (intro) {
  const eyebrow = intro.querySelector(".eyebrow"); if (eyebrow) eyebrow.textContent = "PYTHON ACADEMY · BEGINNER TO ADVANCED";
- const heading = intro.querySelector("h2"); if (heading) heading.textContent = "Complete Python Academy";
+ const heading = intro.querySelector("h2"); if (heading) heading.textContent = academyUi("Complete Python Academy","সম্পূর্ণ পাইথন একাডেমি");
  const para = intro.querySelector("p"); if (para) para.textContent = "১২টি Level ও ১৯৭টি topic. প্রতিটি topic-এ ধারণা, শেখার লক্ষ্য, উদাহরণ, অনুশীলন এবং অগ্রগতি সংরক্ষণের ব্যবস্থা আছে।";
 }
 const panel = document.createElement("section"); panel.className = "academy-shell";
-panel.innerHTML = '<div class="academy-summary"><div><strong>197</strong><span>Learning topics</span></div><div><strong>12</strong><span>Learning levels</span></div><div><strong id="academy-done">0</strong><span>Completed</span></div></div><div class="academy-progress"><div><b id="academy-progress-label">0 / 197 completed</b><span id="academy-progress-percent">0%</span></div><div class="academy-track"><i id="academy-progress-fill"></i></div></div><div class="academy-tools"><label class="sr-only" for="academy-search">Search Python topics</label><input id="academy-search" type="search" placeholder="Search topics: loop, function, OOP, JSON…"><label class="sr-only" for="academy-level">Filter by level</label><select id="academy-level"><option value="all">All 12 levels</option>'+raw.map((l,i)=>'<option value="'+(i+1)+'">Level '+(i+1)+' · '+l[0]+'</option>').join("")+'</select></div><div id="academy-levels"></div><section id="academy-detail" class="academy-detail" hidden aria-live="polite"></section>';
+panel.innerHTML = '<div class="academy-summary"><div><strong>197</strong><span>Learning topics</span></div><div><strong>12</strong><span>Learning levels</span></div><div><strong id="academy-done">0</strong><span>Completed</span></div></div><div class="academy-progress"><div><b id="academy-progress-label">0 / 197 completed</b><span id="academy-progress-percent">0%</span></div><div class="academy-track"><i id="academy-progress-fill"></i></div></div><div class="academy-tools"><label class="sr-only" for="academy-search">Search Python topics</label><input id="academy-search" type="search" placeholder=academyUi("Search topics: loop, function, OOP, JSON…","বিষয় খুঁজুন: loop, function, OOP, JSON…")><label class="sr-only" for="academy-level">Filter by level</label><select id="academy-level"><option value="all">All 12 levels</option>'+raw.map((l,i)=>'<option value="'+(i+1)+'">Level '+(i+1)+' · '+l[0]+'</option>').join("")+'</select></div><div id="academy-levels"></div><section id="academy-detail" class="academy-detail" hidden aria-live="polite"></section>';
 oldGrid.replaceWith(panel);
 const list = panel.querySelector("#academy-levels"), detail = panel.querySelector("#academy-detail");
 function updateProgress() {
@@ -96,7 +108,7 @@ function render() {
   if (!items.length) return;
   const group = document.createElement("details"); group.className = "academy-level"; group.open = !!q || selected !== "all" || levelNo === 1;
   const summary = document.createElement("summary");
-  const left = document.createElement("span"); left.innerHTML = '<b>Level '+String(levelNo).padStart(2,"0")+' · '+level[0]+'</b><small>'+level[1]+'</small>';
+  const left = document.createElement("span"); left.innerHTML = '<b>Level '+String(levelNo).padStart(2,"0")+' · '+(academyIsBangla()?academyBnLevels[li]:level[0])+'</b><small>'+(academyIsBangla()?academyBnDescriptions[li]:level[1])+'</small>';
   const right = document.createElement("span"); right.className = "academy-count"; right.textContent = items.filter(x=>completed.includes(x.id)).length+" / "+items.length+" done";
   summary.append(left,right); group.append(summary);
   const cards = document.createElement("div"); cards.className = "academy-topic-grid";
@@ -104,8 +116,8 @@ function render() {
    const card = document.createElement("article"); card.className = "academy-topic"+(completed.includes(item.id)?" is-done":"");
    const tag = document.createElement("span"); tag.className="tag"; tag.textContent="Topic "+String(item.number).padStart(2,"0");
    const h = document.createElement("h3"); h.textContent=item.title;
-   const p = document.createElement("p"); p.textContent=descriptions[item.level-1];
-   const btn = document.createElement("button"); btn.type="button"; btn.className="open-lesson-button"; btn.textContent="Study topic →";
+   const p = document.createElement("p"); p.textContent=academyIsBangla()?academyBnDescriptions[item.level-1]:descriptions[item.level-1];
+   const btn = document.createElement("button"); btn.type="button"; btn.className="open-lesson-button"; btn.textContent=academyUi("Study topic →","শিখুন →");
    btn.addEventListener("click",()=>open(item));
    card.append(tag,h,p,btn); cards.append(card);
   });
@@ -118,7 +130,7 @@ function open(item) {
  const head=document.createElement("div"); head.className="academy-detail-head";
  const heading=document.createElement("div"); const eyebrow=document.createElement("span"); eyebrow.className="eyebrow"; eyebrow.textContent="LEVEL "+item.level+" · TOPIC "+item.number+" · "+item.levelName;
  const h=document.createElement("h3"); h.textContent=item.title; heading.append(eyebrow,h);
- const close=document.createElement("button"); close.type="button"; close.className="secondary-button"; close.textContent="Close"; close.addEventListener("click",()=>detail.hidden=true);
+ const close=document.createElement("button"); close.type="button"; close.className="secondary-button"; close.textContent=academyUi("Close","বন্ধ করুন"); close.addEventListener("click",()=>detail.hidden=true);
  head.append(heading,close); detail.append(head);
  const notes = {
  "For Loop":"A for loop visits each item in an iterable one at a time. Python assigns the current item to the loop variable, runs the indented body, then moves to the next item. Use it when the number of items is known or when processing a collection.",
@@ -295,13 +307,13 @@ function open(item) {
 
  const note=notes[item.title] || item.title+" is part of "+item.levelName+". "+descriptions[idx]+" Study its purpose, the inputs it accepts, the result or behaviour it produces, and how it interacts with nearby Python concepts. Compare it with similar tools before choosing it in a program.";
  const blocks=[
- ["Detailed explanation",note],
- ["Why this topic matters","You will meet this concept when building real Python programs. Learn the vocabulary, read the example line by line, predict what happens, then change one part and run it again."],
- ["Learning objective",objectives[idx]],
- ["Common mistakes to avoid","Check spelling and capitalization, keep indentation consistent, use values of the expected type, and test both normal and boundary cases. Read the full error message instead of guessing."]
+ [academyUi("Detailed explanation","বিস্তারিত ব্যাখ্যা"),note],
+ [academyUi("Why this topic matters","এই বিষয়টি কেন গুরুত্বপূর্ণ"),"You will meet this concept when building real Python programs. Learn the vocabulary, read the example line by line, predict what happens, then change one part and run it again."],
+ [academyUi("Learning objective","শেখার লক্ষ্য"),objectives[idx]],
+ [academyUi("Common mistakes to avoid","যেসব সাধারণ ভুল এড়াবেন"),"Check spelling and capitalization, keep indentation consistent, use values of the expected type, and test both normal and boundary cases. Read the full error message instead of guessing."]
  ];
- blocks.forEach(([title,body])=>{const sh=document.createElement("h4");sh.textContent=title;const p=document.createElement("p");p.textContent=body;detail.append(sh,p);});
- const sh=document.createElement("h4");sh.textContent="Example code"; const examples = {
+ blocks.forEach(([title,body],i)=>{const sh=document.createElement("h4");sh.textContent=title;const p=document.createElement("p");p.textContent=academyIsBangla()?(i===0?body+"\n\n"+academyBnDescriptions[idx]:i===1?"বাস্তব Python program তৈরি করতে এই ধারণাটি কাজে লাগবে। উদাহরণটি লাইন ধরে পড়ুন, ফলাফল অনুমান করুন, তারপর একটি অংশ বদলে আবার চালান।":i===2?academyBnObjectives[idx]:"বানান ও capitalization ঠিক রাখুন, indentation একরকম রাখুন, সঠিক data type ব্যবহার করুন এবং স্বাভাবিক ও edge case পরীক্ষা করুন। error message ভালোভাবে পড়ুন।"):body;detail.append(sh,p);});
+ const sh=document.createElement("h4");sh.textContent=academyUi("Example code","কোডের উদাহরণ"); const examples = {
  "For Loop":"for number in range(1, 4):\n    print(number)",
  "While Loop":"count = 1\nwhile count <= 3:\n    print(count)\n    count += 1",
  "Break":"for number in range(1, 6):\n    if number == 3:\n        break\n    print(number)",
@@ -415,10 +427,10 @@ function open(item) {
 
  const pre=document.createElement("pre");pre.className="academy-code";pre.textContent=examples[item.title] || syntax[idx];detail.append(sh,pre);
 
- const practiceHead=document.createElement("h4");practiceHead.textContent="Practical exercise";const practiceText=document.createElement("p");practiceText.textContent=practice[idx];detail.append(practiceHead,practiceText);
+ const practiceHead=document.createElement("h4");practiceHead.textContent=academyUi("Practical exercise","অনুশীলন");const practiceText=document.createElement("p");practiceText.textContent=academyIsBangla()?academyBnPractice[idx]:practice[idx];detail.append(practiceHead,practiceText);
  const specificPractice = practiceByTopic[item.title];
- if (specificPractice) practiceText.textContent = specificPractice;
- const quizHead=document.createElement("h4");quizHead.textContent="Quick knowledge check";detail.append(quizHead);
+ if (specificPractice) practiceText.textContent = academyIsBangla()?academyBnPractice[idx]:specificPractice;
+ const quizHead=document.createElement("h4");quizHead.textContent=academyUi("Quick knowledge check","দ্রুত জ্ঞান যাচাই");detail.append(quizHead);
  const quiz=document.createElement("div");quiz.className="academy-quiz";
  const quizBank = {
  "Comments (#)": ["What does a Python comment do?", ["Runs a command","Adds an explanation that Python ignores","Creates a variable"], 1, "Comments explain code and are not executed."],
@@ -507,13 +519,13 @@ function open(item) {
  const choices=quizData?quizData[1]:["Copy code without understanding it.","Read the example, predict the result, run it, then test a changed input.","Use it on systems or data without checking permission."];
  const correct=quizData?quizData[2]:1;let selected=-1;
  choices.forEach((choice,i)=>{const label=document.createElement("label");label.className="academy-choice";const radio=document.createElement("input");radio.type="radio";radio.name="academy-quiz-"+item.id;radio.value=String(i);radio.addEventListener("change",()=>{selected=i;});label.append(radio,document.createTextNode(choice));quiz.append(label,document.createElement("br"));});
- const check=document.createElement("button");check.type="button";check.className="secondary-button";check.textContent="Check answer";
+ const check=document.createElement("button");check.type="button";check.className="secondary-button";check.textContent=academyUi("Check answer","উত্তর যাচাই");
  const feedback=document.createElement("p");feedback.className="academy-quiz-feedback";feedback.setAttribute("aria-live","polite");
- check.addEventListener("click",()=>{feedback.textContent=selected<0?"Choose an answer first.":selected===correct?"Correct. "+(quizData?quizData[3]:"Understanding and testing the code is the best way to learn."):"Not quite. "+(quizData?quizData[3]:"The best answer is to understand, predict, run and test the example.");feedback.classList.toggle("is-correct",selected===correct);});
+ check.addEventListener("click",()=>{feedback.textContent=selected<0?academyUi("Choose an answer first.","আগে একটি উত্তর নির্বাচন করুন।"):selected===correct?"Correct. "+(quizData?quizData[3]:"Understanding and testing the code is the best way to learn."):"Not quite. "+(quizData?quizData[3]:"The best answer is to understand, predict, run and test the example.");feedback.classList.toggle("is-correct",selected===correct);});
  quiz.append(check,feedback);detail.append(quiz);
  const noteBox=document.createElement("p");noteBox.className="academy-tip";noteBox.textContent="Run the example in Python Practice Lab. Change the values and compare the output. The example is a level starter; the exercise asks you to apply this individual topic.";detail.append(noteBox);
  const actions=document.createElement("div");actions.className="academy-actions";
- const run=document.createElement("button");run.type="button";run.className="primary-button";run.textContent="Open Python Practice Lab";run.addEventListener("click",()=>{document.querySelector('.nav-link[data-page="python-lab"]')?.click();});
+ const run=document.createElement("button");run.type="button";run.className="primary-button";run.textContent=academyUi("Open Python Practice Lab","Python Practice Lab খুলুন");run.addEventListener("click",()=>{document.querySelector('.nav-link[data-page="python-lab"]')?.click();});
  const mark=document.createElement("button");mark.type="button";mark.className="secondary-button";mark.textContent=done?"Mark as not complete":"Mark topic complete";
  mark.addEventListener("click",()=>{completed=done?completed.filter(x=>x!==item.id):[...completed,item.id];localStorage.setItem(storageKey,JSON.stringify(completed));updateProgress();render();open(item);});
  actions.append(run,mark);detail.append(actions);detail.scrollIntoView({behavior:"smooth",block:"start"});
@@ -521,4 +533,5 @@ function open(item) {
 panel.querySelector("#academy-search").addEventListener("input",render);
 panel.querySelector("#academy-level").addEventListener("change",render);
 updateProgress();render();
+window.addEventListener("mcl-language-change",()=>{render();});
 })();
