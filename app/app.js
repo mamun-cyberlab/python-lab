@@ -15,6 +15,7 @@ function applyLanguage(language) {
   const activePage = document.querySelector(".page.active")?.id.replace("page-", "") || "home";
   const heading = document.getElementById("page-heading");
   if (heading) heading.textContent = languageText[currentLanguage][headingKey[activePage]] || "Mamun Cyber Lab";
+  window.dispatchEvent(new Event("mcl-language-change"));
 }
 document.getElementById("language-select")?.addEventListener("change", (event) => applyLanguage(event.target.value));
 applyLanguage(currentLanguage);
