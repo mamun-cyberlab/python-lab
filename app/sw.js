@@ -1,4 +1,4 @@
-const CACHE_NAME = "mamun-cyber-lab-v24";
+const CACHE_NAME = "mamun-cyber-lab-v25";
 const APP_FILES = [
   "./", "./index.html", "./styles.css", "./app.js", "./python-worker.js",
   "./auth-v2.js", "./auth-session-v2.js", "./auth-pages-v2.js", "./python-academy.js",
