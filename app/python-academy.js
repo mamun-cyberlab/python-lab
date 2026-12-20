@@ -251,6 +251,48 @@ function open(item) {
  "Environment Variables":"Environment variables provide configuration to a process without hard-coding values in source code. Use os.environ or os.getenv(), validate required settings and never expose secret values in logs."
  });
 
+
+ Object.assign(notes, {
+ "Introduction to Python":"Python is a general-purpose programming language known for readable syntax. It is used for automation, web development, data work, testing and defensive security tools. A Python script is a text file commonly saved with the .py extension.",
+ "Python Syntax":"Syntax is the set of rules that describes how Python code is written. Python uses indentation to group blocks, a colon after statements such as if and def, and case-sensitive names.",
+ "Numbers (int, float, complex)":"int represents whole numbers, float represents numbers with a decimal point, and complex represents numbers with real and imaginary parts. Use int() or float() to convert compatible values and be aware that floating-point arithmetic can have rounding effects.",
+ "Nested Lists":"A nested list contains other lists as its elements. Use two indexes such as matrix[0][1] to access an item in the first inner list; check the dimensions before indexing.",
+ "Nested Dictionaries":"A nested dictionary stores dictionaries inside dictionaries. Chain keys carefully or use get() at each level when a key may be missing.",
+ "Unpacking":"Unpacking assigns items from an iterable to multiple names in one statement. The number of targets must match the values unless starred unpacking is used.",
+ "File Handling":"File handling lets a program read and write persistent data. Use pathlib for paths and with open(...) so files close automatically, choose an explicit encoding for text, and avoid overwriting important data.",
+ "Open()":"open() returns a file object. Common modes include 'r' for reading, 'w' for replacing or creating, 'a' for appending and 'x' for exclusive creation; use encoding='utf-8' for text.",
+ "Read()":"read() returns file content as a string in text mode or bytes in binary mode. For large files, process smaller chunks or iterate over lines instead of loading everything at once.",
+ "Readline()":"readline() reads the next line from a file, including its newline character when present. Repeated calls advance through the file.",
+ "Readlines()":"readlines() reads the remaining lines into a list. It is convenient for small files but can use substantial memory for large files.",
+ "Write()":"write() writes text or bytes to a file and returns the number of units written. The file must be opened in a compatible mode; writing does not automatically add a newline.",
+ "Append()":"Append mode ('a') writes new content at the end of a file without replacing existing content. It creates the file if it does not exist.",
+ "Close()":"close() releases a file object's resources and flushes buffered output. Prefer a with block so cleanup still happens when an exception occurs.",
+ "With Statement":"with uses a context manager to manage setup and cleanup. For files, it closes the file automatically when the indented block ends, including when an error occurs.",
+ "CSV Files":"CSV stores tabular data as rows and columns in text form. Use the csv module rather than splitting on commas manually, because quoted fields can contain commas and newlines.",
+ "JSON Files":"JSON is a text format for structured values such as objects, arrays, strings and numbers. Python's json.load()/dump() work with files, while loads()/dumps() work with strings; validate data after loading.",
+ "Binary Files":"Binary files store bytes rather than decoded text. Open them with modes such as 'rb' and 'wb'; do not apply text encoding to arbitrary binary data.",
+ "pathlib Module":"pathlib provides object-oriented filesystem paths. Path objects support joining paths, checking existence, reading and writing text, and iterating through directories.",
+ "Custom Exceptions":"A custom exception is a class derived from Exception that represents an application-specific failure. Give it a clear name and raise it when a caller can take a meaningful action.",
+ "Assertions":"assert checks an assumption during development and raises AssertionError if it is false. Do not use assert for validating untrusted input or enforcing security because optimization can disable assertions.",
+ "Methods":"A method is a function defined inside a class. Instance methods receive the instance as self by convention and can read or update that object's attributes.",
+ "Class Methods":"A class method uses @classmethod and receives the class as cls. It is often used for alternative constructors or behaviour that operates on class-level state.",
+ "Static Methods":"A static method uses @staticmethod and receives no automatic self or cls argument. Use it for a related utility that does not need instance or class state.",
+ "Packages":"A package groups related Python modules in a directory structure. It helps organize larger programs into clear, reusable parts.",
+ "Import":"import loads a module and makes its names available. Prefer explicit imports and avoid naming your own files after standard-library modules such as json.py or random.py.",
+ "Requests Library":"The third-party requests library sends HTTP requests. Set timeouts, check status codes, handle network exceptions and validate response data; never disable TLS verification to silence certificate errors.",
+ "HTTP Security":"HTTP security includes validating input, using HTTPS, protecting authentication tokens, setting appropriate headers and handling errors without leaking sensitive information.",
+ "Basic Malware Analysis":"Basic malware analysis should be performed only with authorized sample files in an isolated, disposable environment. Begin with safe static observations such as file type and hashes; do not execute unknown samples on your everyday device.",
+ "Secure Coding":"Secure coding reduces vulnerabilities through input validation, least privilege, safe defaults, dependency updates and careful error handling. Treat external data as untrusted and avoid exposing secrets.",
+ "Vulnerability Assessment":"A vulnerability assessment identifies and prioritizes weaknesses within an explicitly authorized scope. Record assets, permission, evidence, impact and remediation; do not exploit systems outside the approved lab.",
+ "Ethical Hacking Automation":"Python can automate repetitive checks in an approved lab, but automation must follow written scope, rate limits and safety rules. Start with read-only checks and preserve logs.",
+ "Calculator":"A calculator project accepts two numbers and an operation, validates the input and returns a result. Handle division by zero and invalid operators clearly.",
+ "Number Guessing Game":"A number guessing game selects a secret value and gives the player feedback after each guess. Practise loops, comparisons, input conversion and attempt limits.",
+ "To-Do List":"A to-do list stores tasks, displays them and lets the user add, complete or remove items. Begin with an in-memory list before adding file persistence.",
+ "Password Generator":"A password generator creates random passwords for user-controlled accounts. Use the secrets module for security-sensitive randomness and never print or store generated passwords in shared logs.",
+ "Student Management System":"A student management project stores sample student records and supports adding, searching and updating them. Validate fields and use a dictionary or a small SQLite database.",
+ "File Organizer":"A file organizer sorts files by type into folders. Test first on a temporary sample directory, preview planned moves and never overwrite existing files without an explicit policy."
+ });
+
  const note=notes[item.title] || item.title+" is part of "+item.levelName+". "+descriptions[idx]+" Study its purpose, the inputs it accepts, the result or behaviour it produces, and how it interacts with nearby Python concepts. Compare it with similar tools before choosing it in a program.";
  const blocks=[
  ["Detailed explanation",note],
@@ -295,6 +337,31 @@ function open(item) {
  "Environment Variables":"import os\n\nos.environ['MCL_MODE'] = 'practice'\nprint(os.getenv('MCL_MODE', 'default'))"
  });
 
+
+ Object.assign(examples, {
+ "Open()":"from pathlib import Path\npath = Path('academy-demo.txt')\nwith path.open('w', encoding='utf-8') as file:\n    file.write('Hello, Mamun!')\nprint(path.read_text(encoding='utf-8'))",
+ "Read()":"from io import StringIO\nfile = StringIO('Python Academy')\nprint(file.read())",
+ "Write()":"from pathlib import Path\npath = Path('write-demo.txt')\nwith path.open('w', encoding='utf-8') as file:\n    file.write('First safe practice note\\n')\nprint(path.read_text(encoding='utf-8'))",
+ "Append()":"from pathlib import Path\npath = Path('append-demo.txt')\nwith path.open('a', encoding='utf-8') as file:\n    file.write('Another practice line\\n')\nprint(path.read_text(encoding='utf-8'))",
+ "With Statement":"from io import StringIO\nwith StringIO('line one\\nline two') as file:\n    for line in file:\n        print(line.strip())",
+ "Custom Exceptions":"class AgeRangeError(ValueError):\n    pass\n\ndef check_age(age):\n    if not 0 <= age <= 120:\n        raise AgeRangeError('Age is outside the practice range')\n    return age\n\nprint(check_age(25))",
+ "Assertions":"def square(number):\n    return number * number\n\nassert square(4) == 16\nprint('Development check passed')",
+ "Class Methods":"class Student:\n    school = 'Mamun Cyber Lab'\n    @classmethod\n    def school_name(cls):\n        return cls.school\n\nprint(Student.school_name())",
+ "Static Methods":"class Calculator:\n    @staticmethod\n    def add(a, b):\n        return a + b\n\nprint(Calculator.add(2, 3))",
+ "Packages":"# Example package layout:\n# mylab/\n#   __init__.py\n#   helpers.py\n# In another file:\n# from mylab.helpers import greet",
+ "Import":"import math\nfrom pathlib import Path\nprint(math.sqrt(36))\nprint(Path('.').resolve().name)",
+ "Requests Library":"# Install requests in your virtual environment first.\n# This example uses a documentation-safe placeholder endpoint.\nimport requests\nresponse = requests.get('https://example.com', timeout=10)\nprint(response.status_code)",
+ "HTTP Security":"# Validate before using untrusted values.\ndef safe_username(value):\n    if not isinstance(value, str):\n        return False\n    return 1 <= len(value) <= 32 and value.isalnum()\n\nprint(safe_username('Mamun25'))",
+ "Basic Malware Analysis":"# Safe static analysis of a file you are authorized to inspect.\nfrom pathlib import Path\nimport hashlib\npath = Path('known-sample.txt')\nif path.is_file():\n    print(hashlib.sha256(path.read_bytes()).hexdigest())\nelse:\n    print('Place a harmless lab sample here first.')",
+ "Secure Coding":"def divide(a, b):\n    if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):\n        raise TypeError('Numbers are required')\n    if b == 0:\n        raise ValueError('Divisor must not be zero')\n    return a / b\n\nprint(divide(10, 2))",
+ "Calculator":"def calculate(a, operator, b):\n    if operator == '+': return a + b\n    if operator == '-': return a - b\n    if operator == '*': return a * b\n    if operator == '/' and b != 0: return a / b\n    raise ValueError('Unsupported operation')\n\nprint(calculate(8, '+', 2))",
+ "Number Guessing Game":"secret = 7\nguess = int(input('Guess 1 to 10: '))\nif guess == secret:\n    print('Correct!')\nelif 1 <= guess <= 10:\n    print('Try again next time.')\nelse:\n    print('Choose a number from 1 to 10.')",
+ "To-Do List":"tasks = ['Learn variables', 'Practise loops']\ntasks.append('Write a function')\nfor number, task in enumerate(tasks, start=1):\n    print(number, task)",
+ "Password Generator":"import secrets\nimport string\nalphabet = string.ascii_letters + string.digits + '!@#$%'\npassword = ''.join(secrets.choice(alphabet) for _ in range(16))\nprint(password)  # Keep this output private.",
+ "Student Management System":"students = {}\nstudents['S001'] = {'name': 'Mamun', 'score': 90}\nprint(students.get('S001', {}).get('name', 'Not found'))",
+ "File Organizer":"from pathlib import Path\nfolder = Path('sample-files')\nif folder.is_dir():\n    for path in folder.iterdir():\n        if path.is_file():\n            print('Would organize:', path.name)\nelse:\n    print('Create a sample-files folder to practise.')"
+ });
+
  const pre=document.createElement("pre");pre.className="academy-code";pre.textContent=examples[item.title] || syntax[idx];detail.append(sh,pre);
  const practiceHead=document.createElement("h4");practiceHead.textContent="Practical exercise";const practiceText=document.createElement("p");practiceText.textContent=practice[idx];detail.append(practiceHead,practiceText);
  const quizHead=document.createElement("h4");quizHead.textContent="Quick knowledge check";detail.append(quizHead);
@@ -337,6 +404,31 @@ function open(item) {
  "Yield From":["What does yield from do?",["Delegates yielding to an iterable or generator","Stops a generator permanently","Converts a list to a tuple"],0,"yield from forwards values from another iterable or generator."],
  "Walrus Operator":["What does := do?",["Assigns within an expression","Compares two values","Defines a function"],0,"The assignment expression operator := both assigns and produces a value."],
  "Environment Variables":["Why use environment variables for configuration?",["To keep configuration outside source code","To make variables permanent in Python","To replace all function arguments"],0,"Environment variables separate runtime configuration from source code; do not log secrets."]
+ });
+
+
+ Object.assign(quizBank, {
+ "Open()":["Which file mode replaces an existing file's content?",["'r'","'w'","'a'"],1,"'w' creates or truncates a file; use it carefully."],
+ "Read()":["What does read() return in text mode?",["File content as a string","A list of filenames","A file path"],0,"read() returns the remaining text content."],
+ "Write()":["What does file.write(text) do?",["Writes text to the file","Deletes the file","Automatically closes the file"],0,"write() writes text to a file opened in a compatible mode."],
+ "Append()":["Which mode adds content at the end?",["'w'","'a'","'x'"],1,"Append mode 'a' preserves existing content and adds new content at the end."],
+ "With Statement":["Why use with open(...)?",["It closes the file automatically","It encrypts the file","It makes files public"],0,"The context manager handles cleanup even when an exception occurs."],
+ "Custom Exceptions":["What should a custom exception usually inherit from?",["Exception","str","list"],0,"Application-specific exceptions normally derive from Exception or a suitable subclass."],
+ "Assertions":["Should assert be used to validate untrusted user input?",["Yes, always","No, use explicit validation","Only inside loops"],1,"Assertions can be disabled and are not a security validation mechanism."],
+ "Class Methods":["What is passed automatically to a class method?",["cls","self only","No argument"],0,"A class method receives the class as its first argument, conventionally named cls."],
+ "Static Methods":["What is special about a static method?",["It receives no automatic self or cls","It can only return strings","It runs before Python starts"],0,"A static method receives no implicit instance or class argument."],
+ "Packages":["What is a Python package used for?",["Organizing related modules","Encrypting source code","Replacing all functions"],0,"Packages group modules into a reusable structure."],
+ "Import":["What does import math do?",["Makes the math module available","Creates a new Python installation","Runs every file in the folder"],0,"import makes a module's names accessible to your code."],
+ "Requests Library":["Why set a timeout on an HTTP request?",["To avoid waiting indefinitely","To hide the URL","To bypass HTTPS"],0,"Timeouts help a program recover from slow or unresponsive services."],
+ "HTTP Security":["What should a program do with external input?",["Trust it automatically","Validate it before use","Print it in every log"],1,"External input is untrusted and should be validated for the expected context."],
+ "Basic Malware Analysis":["Where should unknown malware samples be examined?",["On your everyday laptop","In an isolated, authorized disposable lab","On a public server"],1,"Use an isolated disposable environment and never execute unknown samples on a daily-use device."],
+ "Secure Coding":["Which is a secure coding habit?",["Hard-code credentials","Validate inputs and use safe defaults","Ignore errors"],1,"Validation and safe defaults reduce avoidable security weaknesses."],
+ "Calculator":["What should a calculator do when dividing by zero?",["Return a misleading result","Handle the error clearly","Crash without explanation"],1,"Handle division by zero with a clear validation error."],
+ "Number Guessing Game":["Which concept repeats guesses until a condition is met?",["A loop","A comment","A module"],0,"A loop can repeat the guessing process until the player succeeds or reaches a limit."],
+ "To-Do List":["Which list method adds a task to the end?",["append()","remove()","clear()"],0,"append() adds one new task to the end of a list."],
+ "Password Generator":["Which module should generate security-sensitive random choices?",["random","secrets","math"],1,"secrets is designed for security-sensitive random values."],
+ "Student Management System":["What is a dictionary useful for in this project?",["Mapping student IDs to records","Changing Python syntax","Scanning a network"],0,"A dictionary can map a unique student ID to that student's record."],
+ "File Organizer":["What is a safe first step before moving many files?",["Preview actions on a sample folder","Delete all files first","Run on the whole drive immediately"],0,"Preview and test on a temporary sample directory before making changes."]
  });
 
  const quizData=quizBank[item.title];
