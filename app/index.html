@@ -19,16 +19,16 @@
         <span><strong>Mamun Cyber Lab</strong><small>PERSONAL WORKSPACE</small></span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
-        <button class="nav-link active" data-page="home"><span>⌂</span> Overview</button>
-        <button class="nav-link" data-page="learn"><span>▤</span> Learning path</button>
-        <button class="nav-link" data-page="python"><span>Py</span> Python centre</button>
-        <button class="nav-link" data-page="python-lab"><span>▶</span> Python practice lab</button>
-        <button class="nav-link" data-page="web"><span>⌘</span> Web development</button>
-        <button class="nav-link" data-page="web-lab"><span>⌁</span> Web development lab</button>
-        <button class="nav-link" data-page="security"><span>◇</span> Security basics</button>
-        <button class="nav-link" data-page="notes"><span>✎</span> My notes</button>
-        <button class="nav-link" data-page="projects"><span>▣</span> Projects</button>
-        <button class="nav-link" data-page="lab"><span>⌘</span> Safe lab</button>
+        <button class="nav-link active" data-page="home"><span>⌂</span><span data-i18n="navHome">Overview</span></button>
+        <button class="nav-link" data-page="learn"><span>▤</span><span data-i18n="navLearn">Learning path</span></button>
+        <button class="nav-link" data-page="python"><span>Py</span><span data-i18n="navPython">Python centre</span></button>
+        <button class="nav-link" data-page="python-lab"><span>▶</span><span data-i18n="navPythonLab">Python practice lab</span></button>
+        <button class="nav-link" data-page="web"><span>⌘</span><span data-i18n="navWeb">Web development</span></button>
+        <button class="nav-link" data-page="web-lab"><span>⌁</span><span data-i18n="navWebLab">Web development lab</span></button>
+        <button class="nav-link" data-page="security"><span>◇</span><span data-i18n="navSecurity">Security basics</span></button>
+        <button class="nav-link" data-page="notes"><span>✎</span><span data-i18n="navNotes">My notes</span></button>
+        <button class="nav-link" data-page="projects"><span>▣</span><span data-i18n="navProjects">Projects</span></button>
+        <button class="nav-link" data-page="lab"><span>⌘</span><span data-i18n="navLab">Safe lab</span></button>
       </nav>
       <div class="sidebar-bottom">
         <div class="offline-indicator"><i></i><span id="connection-status">Checking connection…</span></div>
@@ -41,9 +41,9 @@
     <main class="main-area">
       <header class="topbar">
         <button class="mobile-menu" id="menu-toggle" aria-label="Toggle menu">☰</button>
-        <div><span class="eyebrow">YOUR PERSONAL WORKSPACE</span><h1 id="page-heading">Overview</h1></div>
-        <div class="auth-sidebar" id="auth-sidebar"><p class="auth-welcome">Signed in as</p><strong id="auth-user-name"></strong><button type="button" class="auth-link" id="logout-button">Logout</button></div>
-        <button class="install-button" id="install-button" hidden>＋ Install app</button>
+        <div><span class="eyebrow" data-i18n="workspace">YOUR PERSONAL WORKSPACE</span><h1 id="page-heading">Overview</h1></div>
+        <div class="auth-sidebar" id="auth-sidebar"><p class="auth-welcome">Signed in as</p><strong id="auth-user-name"></strong><button type="button" class="auth-link" id="logout-button" data-i18n="logout">Logout</button></div>
+        <label class="language-control"><span class="sr-only">Language</span><select id="language-select" aria-label="Choose language"><option value="en">English</option><option value="bn">বাংলা</option></select></label><button class="install-button" id="install-button" hidden data-i18n="install">＋ Install app</button>
       </header>
 
       <section class="page active" id="page-home">
