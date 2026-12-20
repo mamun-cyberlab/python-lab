@@ -44,6 +44,15 @@ if (!index.includes('mcl_demo_session_v2') || !index.includes('login-v2.html')) 
 for (const script of ["./auth-v2.js", "./auth-session-v2.js"]) {
   if (!index.includes('src="' + script + '"')) fail("Workspace is missing authentication script: " + script);
 }
+const academy = readFileSync(join(appDir, "python-academy.js"), "utf8");
+for (const topic of ["Docstrings", "Keyword-only Arguments", "Closures", "Yield From", "Walrus Operator", "Environment Variables"]) {
+  if (!academy.includes('"' + topic + '"')) fail("Python Academy is missing topic: " + topic);
+}
+if (!academy.includes("১৯৭টি topic") || !academy.includes("197 / 197 completed")) {
+  fail("Python Academy topic count and progress summary must be updated to 197.");
+}
+console.log("OK: Python Academy expanded topics and progress summary");
+
 const worker = readFileSync(join(appDir, "python-worker.js"), "utf8");
 if (!worker.includes("loadPyodide") || !worker.includes("setStdout")) fail("Python worker is missing Pyodide setup or stdout handling.");
 const sw = readFileSync(join(appDir, "sw.js"), "utf8");
