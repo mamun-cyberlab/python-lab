@@ -192,3 +192,7 @@
 .academy-choice input{margin-top:3px;accent-color:var(--green)}
 .academy-quiz-feedback{min-height:18px;margin:0;font-weight:700}
 .academy-quiz-feedback.is-correct{color:#83ddb0}
+
+
+/* Persistent language selector */
+.language-control select{border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);padding:9px 11px;font:inherit;font-size:12px;cursor:pointer;min-width:94px}.language-control select:focus{outline:2px solid var(--green);outline-offset:2px}.topbar{gap:14px}@media(max-width:600px){.language-control select{min-width:78px;padding:8px 7px;font-size:11px}}
