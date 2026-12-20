@@ -414,9 +414,10 @@ function open(item) {
  practice.splice(0, practice.length, ...practice.map((fallback, i) => fallback));
 
  const pre=document.createElement("pre");pre.className="academy-code";pre.textContent=examples[item.title] || syntax[idx];detail.append(sh,pre);
+
+ const practiceHead=document.createElement("h4");practiceHead.textContent="Practical exercise";const practiceText=document.createElement("p");practiceText.textContent=practice[idx];detail.append(practiceHead,practiceText);
  const specificPractice = practiceByTopic[item.title];
  if (specificPractice) practiceText.textContent = specificPractice;
- const practiceHead=document.createElement("h4");practiceHead.textContent="Practical exercise";const practiceText=document.createElement("p");practiceText.textContent=practice[idx];detail.append(practiceHead,practiceText);
  const quizHead=document.createElement("h4");quizHead.textContent="Quick knowledge check";detail.append(quizHead);
  const quiz=document.createElement("div");quiz.className="academy-quiz";
  const quizBank = {
