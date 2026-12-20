@@ -80,6 +80,9 @@ const auth = readFileSync(join(appDir, "auth-v2.js"), "utf8");
 const authPages = readFileSync(join(appDir, "auth-pages-v2.js"), "utf8");
 if (!auth.includes("PBKDF2") || !auth.includes("SHA-256")) fail("Local demo authentication must derive password hashes with PBKDF2/SHA-256.");
 if (!authPages.includes("password.length<10")) fail("Signup must enforce the minimum password length.");
+if (!auth.includes("SESSION_TTL_MS") || !auth.includes("createdAt")) fail("Local demo sessions must expire.");
+if (!auth.includes("session.email !== account.email")) fail("Local demo sessions must be checked against the saved account.");
+if (!auth.includes("crypto.getRandomValues") || !auth.includes("PBKDF2")) fail("Account creation must use secure random salt and PBKDF2.");
 if (!readFileSync(join(appDir, "login-v2.html"), "utf8").includes("Local demo only")) {
   fail("Login page must clearly disclose that authentication is local-demo only.");
 }
