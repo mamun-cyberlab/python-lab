@@ -13,7 +13,15 @@ document.addEventListener("DOMContentLoaded", () => {
     "Could not create the demo account.":"ডেমো অ্যাকাউন্ট তৈরি করা যায়নি.",
     "Account created. Please log in.":"অ্যাকাউন্ট তৈরি হয়েছে। অনুগ্রহ করে লগ ইন করুন.",
     "Checking local demo account…":"স্থানীয় ডেমো অ্যাকাউন্ট যাচাই হচ্ছে…",
-    "Could not log in to the demo account.":"ডেমো অ্যাকাউন্টে লগ ইন করা যায়নি."
+    "Could not log in to the demo account.":"ডেমো অ্যাকাউন্টে লগ ইন করা যায়নি.",
+    "Enter a valid email address.":"সঠিক ইমেইল ঠিকানা লিখুন।",
+    "An account already exists in this browser. Please log in.":"এই ব্রাউজারে একটি অ্যাকাউন্ট আছে। অনুগ্রহ করে লগ ইন করুন।",
+    "Account not found. Check your email or create an account.":"অ্যাকাউন্ট পাওয়া যায়নি। ইমেইল যাচাই করুন অথবা নতুন অ্যাকাউন্ট তৈরি করুন।",
+    "Incorrect password.":"পাসওয়ার্ড সঠিক নয়।",
+    "Password hashing is unavailable. Open this app on localhost or HTTPS.":"পাসওয়ার্ড যাচাইয়ের সুবিধা পাওয়া যাচ্ছে না। localhost অথবা HTTPS-এ অ্যাপটি খুলুন।",
+    "Secure random generation is unavailable. Open this app on HTTPS.":"নিরাপদ random generation পাওয়া যাচ্ছে না। HTTPS-এ অ্যাপটি খুলুন।",
+    "This browser could not save the demo account. Check available site storage.":"এই ব্রাউজারে ডেমো অ্যাকাউন্ট সংরক্ষণ করা যায়নি। ব্রাউজারের storage পরীক্ষা করুন।",
+    "This browser could not create a demo session. Check browser storage settings.":"এই ব্রাউজারে demo session তৈরি করা যায়নি। storage settings পরীক্ষা করুন।"
   };
   let authLanguage = localStorage.getItem("mcl-language") === "bn" ? "bn" : "en";
   const applyAuthLanguage = (language) => {
