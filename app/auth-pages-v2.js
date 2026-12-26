@@ -1,9 +1,42 @@
 /* Login and signup page handlers for the local demo account. */
 document.addEventListener("DOMContentLoaded", () => {
+  const authText = {
+    en: {welcome:"Welcome back",loginIntro:"Log in to open your Mamun Cyber Lab workspace.",email:"Email",password:"Password",login:"Login",newHere:"New here?",createAccount:"Create an account",warning:"Local demo only. This account is stored in this browser and is not a secure server account. Do not use a real or reused password.",back:"← Back to workspace",signupHeading:"Create your account",signupIntro:"Create a local demo account for this browser.",yourName:"Your name",passwordMin:"Password (minimum 10 characters)",confirmPassword:"Confirm password",alreadyRegistered:"Already registered?"},
+    bn: {welcome:"আবার স্বাগতম",loginIntro:"আপনার Mamun Cyber Lab কর্মক্ষেত্র খুলতে লগ ইন করুন।",email:"ইমেইল",password:"পাসওয়ার্ড",login:"লগ ইন",newHere:"এখানে নতুন?",createAccount:"অ্যাকাউন্ট তৈরি করুন",warning:"শুধু স্থানীয় ডেমো। অ্যাকাউন্টটি এই ব্রাউজারে সংরক্ষিত থাকে; এটি নিরাপদ সার্ভার অ্যাকাউন্ট নয়। আসল বা অন্য কোথাও ব্যবহৃত পাসওয়ার্ড দেবেন না।",back:"← কর্মক্ষেত্রে ফিরে যান",signupHeading:"আপনার অ্যাকাউন্ট তৈরি করুন",signupIntro:"এই ব্রাউজারের জন্য একটি স্থানীয় ডেমো অ্যাকাউন্ট তৈরি করুন।",yourName:"আপনার নাম",passwordMin:"পাসওয়ার্ড (কমপক্ষে ১০ অক্ষর)",confirmPassword:"পাসওয়ার্ড নিশ্চিত করুন",alreadyRegistered:"আগে থেকেই নিবন্ধিত?"}
+  };
+  const messageTranslations = {
+    "Enter a name between 1 and 60 characters.":"১ থেকে ৬০ অক্ষরের মধ্যে একটি নাম লিখুন.",
+    "Use at least 10 characters for your password.":"পাসওয়ার্ড কমপক্ষে ১০ অক্ষরের হতে হবে.",
+    "The passwords do not match.":"দুটি পাসওয়ার্ড মিলছে না.",
+    "Creating your local demo account…":"আপনার স্থানীয় ডেমো অ্যাকাউন্ট তৈরি হচ্ছে…",
+    "Account created. Opening login…":"অ্যাকাউন্ট তৈরি হয়েছে। লগ ইন পেজ খোলা হচ্ছে…",
+    "Could not create the demo account.":"ডেমো অ্যাকাউন্ট তৈরি করা যায়নি.",
+    "Account created. Please log in.":"অ্যাকাউন্ট তৈরি হয়েছে। অনুগ্রহ করে লগ ইন করুন.",
+    "Checking local demo account…":"স্থানীয় ডেমো অ্যাকাউন্ট যাচাই হচ্ছে…",
+    "Could not log in to the demo account.":"ডেমো অ্যাকাউন্টে লগ ইন করা যায়নি."
+  };
+  let authLanguage = localStorage.getItem("mcl-language") === "bn" ? "bn" : "en";
+  const applyAuthLanguage = (language) => {
+    authLanguage = language === "bn" ? "bn" : "en";
+    localStorage.setItem("mcl-language", authLanguage);
+    document.documentElement.lang = authLanguage;
+    document.querySelectorAll("[data-auth-i18n]").forEach((element) => {
+      const translated = authText[authLanguage][element.dataset.authI18n];
+      if (translated) element.textContent = translated;
+    });
+    const selector = document.getElementById("auth-language-select");
+    if (selector) selector.value = authLanguage;
+  };
+  const languageSelect = document.getElementById("auth-language-select");
+  if (languageSelect) {
+    languageSelect.value = authLanguage;
+    languageSelect.addEventListener("change", () => applyAuthLanguage(languageSelect.value));
+  }
+  applyAuthLanguage(authLanguage);
   const message = document.getElementById("auth-message");
   const show = (text, ok = false) => {
     if (!message) return;
-    message.textContent = text;
+    message.textContent = authLanguage === "bn" ? (messageTranslations[text] || text) : text;
     message.dataset.state = ok ? "success" : "error";
   };
 
