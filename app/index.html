@@ -114,24 +114,24 @@
       </section>
 
             <section class="page" id="page-notes">
-        <div class="page-intro"><span class="eyebrow">YOUR KNOWLEDGE BASE</span><h2>My notes</h2><p>Write down what you learn. Notes stay in this browser on this device.</p></div>
+        <div class="page-intro"><span class="eyebrow" data-i18n="notesEyebrow">YOUR KNOWLEDGE BASE</span><h2 data-i18n="headNotes">My notes</h2><p data-i18n="notesIntro">Write down what you learn. Notes stay in this browser on this device.</p></div>
         <section class="backup-panel" aria-labelledby="backup-heading">
-          <div><span class="eyebrow">PROTECT YOUR WORK</span><h3 id="backup-heading">Workspace backup</h3><p>Download your notes, projects and lesson progress as a JSON file. Keep the file somewhere private. Restoring replaces the data currently saved in this browser.</p></div>
+          <div><span class="eyebrow" data-i18n="backupEyebrow">PROTECT YOUR WORK</span><h3 id="backup-heading" data-i18n="backupHeading">Workspace backup</h3><p data-i18n="backupIntro">Download your notes, projects and lesson progress as a JSON file. Keep the file somewhere private. Restoring replaces the data currently saved in this browser.</p></div>
           <div class="backup-actions">
-            <button class="secondary-button" id="export-backup-button" type="button">Download backup</button>
-            <label class="secondary-button backup-import-label" for="import-backup-file">Restore backup</label>
+            <button class="secondary-button" id="export-backup-button" type="button" data-i18n="downloadBackup">Download backup</button>
+            <label class="secondary-button backup-import-label" for="import-backup-file" data-i18n="restoreBackup">Restore backup</label>
             <input id="import-backup-file" type="file" accept="application/json,.json" hidden>
           </div>
-          <p class="backup-status" id="backup-status" role="status" aria-live="polite">Your data stays on this device unless you export it.</p>
+          <p class="backup-status" id="backup-status" role="status" aria-live="polite" data-i18n="backupLocal">Your data stays on this device unless you export it.</p>
         </section>
-        <form class="note-form" id="note-form"><label for="note-title">Note title</label><input id="note-title" maxlength="80" placeholder="e.g. What is a Python variable?" required><label for="note-body">Your note</label><textarea id="note-body" rows="5" maxlength="5000" placeholder="Write your explanation or code reminder…" required></textarea><div class="note-form-actions"><button class="primary-button" type="submit">Save note <span>＋</span></button><button class="secondary-button" id="note-cancel-edit" type="button" hidden>Cancel edit</button></div></form>
-        <div class="section-heading"><div><span class="eyebrow">PERSONAL NOTES</span><h2>Saved notes</h2></div></div>
-        <div id="notes-list" class="notes-list"><p class="empty-state">No notes yet. Create your first note above.</p></div>
+        <form class="note-form" id="note-form"><label for="note-title" data-i18n="noteTitle">Note title</label><input id="note-title" maxlength="80" data-i18n-placeholder="noteTitlePlaceholder" placeholder="e.g. What is a Python variable?" required><label for="note-body" data-i18n="yourNote">Your note</label><textarea id="note-body" rows="5" maxlength="5000" data-i18n-placeholder="noteBodyPlaceholder" placeholder="Write your explanation or code reminder…" required></textarea><div class="note-form-actions"><button class="primary-button" type="submit" data-i18n="saveNote">Save note <span>＋</span></button><button class="secondary-button" id="note-cancel-edit" type="button" hidden data-i18n="cancelEdit">Cancel edit</button></div></form>
+        <div class="section-heading"><div><span class="eyebrow" data-i18n="personalNotes">PERSONAL NOTES</span><h2 data-i18n="savedNotes">Saved notes</h2></div></div>
+        <div id="notes-list" class="notes-list"><p class="empty-state" data-i18n="emptyNotes">No notes yet. Create your first note above.</p></div>
       </section>
 
       <section class="page" id="page-projects">
-        <div class="page-intro"><span class="eyebrow">BUILD SOMETHING REAL</span><h2>Projects</h2><p>Small projects help turn lessons into practical skills.</p></div>
-        <form class="project-form" id="project-form"><label for="project-title">New project name</label><input id="project-title" maxlength="80" placeholder="e.g. Python calculator" required><label for="project-description">Project description</label><textarea id="project-description" rows="3" maxlength="1000" placeholder="What do you want to build?" required></textarea><button class="primary-button" type="submit">Add project ＋</button></form><div id="custom-projects" class="project-grid"></div><div class="project-grid">
+        <div class="page-intro"><span class="eyebrow" data-i18n="projectsEyebrow">BUILD SOMETHING REAL</span><h2 data-i18n="headProjects">Projects</h2><p data-i18n="projectsIntro">Small projects help turn lessons into practical skills.</p></div>
+        <form class="project-form" id="project-form"><label for="project-title" data-i18n="newProjectName">New project name</label><input id="project-title" maxlength="80" data-i18n-placeholder="projectTitlePlaceholder" placeholder="e.g. Python calculator" required><label for="project-description" data-i18n="projectDescription">Project description</label><textarea id="project-description" rows="3" maxlength="1000" data-i18n-placeholder="projectDescriptionPlaceholder" placeholder="What do you want to build?" required></textarea><button class="primary-button" type="submit" data-i18n="addProject">Add project ＋</button></form><div id="custom-projects" class="project-grid"></div><div class="project-grid">
           <article class="project-card"><span class="project-symbol">01</span><h3>Personal login UI</h3><p>Build a responsive login and signup interface. A visual exercise only until a secure backend is added.</p><span class="tag">HTML • CSS</span></article>
           <article class="project-card"><span class="project-symbol">02</span><h3>Python practice book</h3><p>Collect beginner exercises for variables, decisions, loops and functions.</p><span class="tag">Python</span></article>
           <article class="project-card"><span class="project-symbol">03</span><h3>Local security lab</h3><p>Document defensive tests against services you own or have permission to test.</p><span class="tag">Cybersecurity</span></article>
