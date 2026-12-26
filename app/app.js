@@ -1,5 +1,7 @@
 const languageKey = "mcl-language";
 const t = (key) => languageText[currentLanguage]?.[key] || languageText.en[key] || key;
+let notesReady = false;
+let projectsReady = false;
 const languageText = {"en":{"navHome":"Overview","navLearn":"Learning path","navPython":"Python centre","navPythonLab":"Python practice lab","navWeb":"Web development","navWebLab":"Web development lab","navSecurity":"Security basics","navNotes":"My notes","navProjects":"Projects","navLab":"Safe lab","workspace":"YOUR PERSONAL WORKSPACE","logout":"Logout","install":"＋ Install app","headHome":"Overview","headLearn":"Learning path","headPython":"Python Learning Centre","headPythonLab":"Python Practice Lab","headWeb":"Web Development Centre","headWebLab":"Web Development Lab","headSecurity":"Cybersecurity Basics","headNotes":"My notes","headProjects":"Projects","headLab":"Safe lab","notesEyebrow":"YOUR KNOWLEDGE BASE","notesIntro":"Write down what you learn. Notes stay in this browser on this device.","backupEyebrow":"PROTECT YOUR WORK","backupHeading":"Workspace backup","backupIntro":"Download your notes, projects and lesson progress as a JSON file. Keep the file somewhere private. Restoring replaces the data currently saved in this browser.","downloadBackup":"Download backup","restoreBackup":"Restore backup","backupLocal":"Your data stays on this device unless you export it.","noteTitle":"Note title","noteTitlePlaceholder":"e.g. What is a Python variable?","yourNote":"Your note","noteBodyPlaceholder":"Write your explanation or code reminder…","saveNote":"Save note ＋","cancelEdit":"Cancel edit","personalNotes":"PERSONAL NOTES","savedNotes":"Saved notes","emptyNotes":"No notes yet. Create your first note above.","projectsEyebrow":"BUILD SOMETHING REAL","projectsIntro":"Small projects help turn lessons into practical skills.","newProjectName":"New project name","projectTitlePlaceholder":"e.g. Python calculator","projectDescription":"Project description","projectDescriptionPlaceholder":"What do you want to build?","addProject":"Add project ＋","edit":"Edit","updateNote":"Update note","delete":"Delete","planned":"Planned","inProgress":"In progress","completed":"Completed","deleteProject":"Delete project","projectStatus":"Project status"},"bn":{"navHome":"মূলপাতা","navLearn":"শেখার পথ","navPython":"পাইথন কেন্দ্র","navPythonLab":"পাইথন অনুশীলন ল্যাব","navWeb":"ওয়েব ডেভেলপমেন্ট","navWebLab":"ওয়েব ডেভেলপমেন্ট ল্যাব","navSecurity":"সাইবার নিরাপত্তার ভিত্তি","navNotes":"আমার নোট","navProjects":"প্রজেক্টসমূহ","navLab":"নিরাপদ ল্যাব","workspace":"আপনার ব্যক্তিগত কর্মক্ষেত্র","logout":"লগ আউট","install":"＋ অ্যাপ ইনস্টল","headHome":"মূলপাতা","headLearn":"শেখার পথ","headPython":"পাইথন শেখার কেন্দ্র","headPythonLab":"পাইথন অনুশীলন ল্যাব","headWeb":"ওয়েব ডেভেলপমেন্ট কেন্দ্র","headWebLab":"ওয়েব ডেভেলপমেন্ট ল্যাব","headSecurity":"সাইবার নিরাপত্তার ভিত্তি","headNotes":"আমার নোট","headProjects":"প্রজেক্টসমূহ","headLab":"নিরাপদ ল্যাব","notesEyebrow":"আপনার জ্ঞানভান্ডার","notesIntro":"যা শিখছেন তা লিখে রাখুন। নোট এই ডিভাইসের ব্রাউজারেই সংরক্ষিত থাকবে।","backupEyebrow":"আপনার কাজ সুরক্ষিত রাখুন","backupHeading":"কর্মক্ষেত্রের ব্যাকআপ","backupIntro":"নোট, প্রজেক্ট ও শেখার অগ্রগতি JSON ফাইল হিসেবে ডাউনলোড করুন। ফাইলটি ব্যক্তিগত ও নিরাপদ স্থানে রাখুন। Restore করলে এই ব্রাউজারে থাকা বর্তমান তথ্য প্রতিস্থাপিত হবে।","downloadBackup":"ব্যাকআপ ডাউনলোড","restoreBackup":"ব্যাকআপ ফিরিয়ে আনুন","backupLocal":"Export না করলে আপনার তথ্য এই ডিভাইসেই থাকবে।","noteTitle":"নোটের শিরোনাম","noteTitlePlaceholder":"যেমন: Python variable কী?","yourNote":"আপনার নোট","noteBodyPlaceholder":"আপনার ব্যাখ্যা বা কোডের কথা লিখুন…","saveNote":"নোট সংরক্ষণ ＋","cancelEdit":"সম্পাদনা বাতিল","personalNotes":"ব্যক্তিগত নোট","savedNotes":"সংরক্ষিত নোট","emptyNotes":"এখনো কোনো নোট নেই। উপরে প্রথম নোটটি তৈরি করুন।","projectsEyebrow":"বাস্তব কিছু তৈরি করুন","projectsIntro":"ছোট প্রজেক্ট শেখা বিষয়গুলোকে ব্যবহারিক দক্ষতায় রূপ দিতে সাহায্য করে।","newProjectName":"নতুন প্রজেক্টের নাম","projectTitlePlaceholder":"যেমন: Python ক্যালকুলেটর","projectDescription":"প্রজেক্টের বিবরণ","projectDescriptionPlaceholder":"আপনি কী তৈরি করতে চান?","addProject":"প্রজেক্ট যোগ করুন ＋","edit":"সম্পাদনা","updateNote":"নোট আপডেট","delete":"মুছুন","planned":"পরিকল্পিত","inProgress":"চলমান","completed":"সম্পন্ন","deleteProject":"প্রজেক্ট মুছুন","projectStatus":"প্রজেক্টের অবস্থা"}}
 let currentLanguage = localStorage.getItem(languageKey) === "bn" ? "bn" : "en";
 function applyLanguage(language) {
@@ -18,8 +20,8 @@ function applyLanguage(language) {
   const activePage = document.querySelector(".page.active")?.id.replace("page-", "") || "home";
   const heading = document.getElementById("page-heading");
   if (heading) heading.textContent = languageText[currentLanguage][headingKey[activePage]] || "Mamun Cyber Lab";
-  renderNotes();
-  renderProjects();
+  if (notesReady) renderNotes();
+  if (projectsReady) renderProjects();
   window.dispatchEvent(new Event("mcl-language-change"));
 }
 document.getElementById("language-select")?.addEventListener("change", (event) => applyLanguage(event.target.value));
@@ -129,6 +131,7 @@ document.getElementById("note-form").addEventListener("submit", (event) => {
 });
 const noteCancelButton = document.getElementById("note-cancel-edit");
 noteCancelButton?.addEventListener("click", resetNoteEditor);
+notesReady = true;
 renderNotes();
 
 const connectionStatus = document.getElementById("connection-status");
@@ -279,6 +282,7 @@ if (projectForm) {
     renderProjects();
   });
 }
+projectsReady = true;
 renderProjects();
 
 
