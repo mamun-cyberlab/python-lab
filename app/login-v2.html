@@ -20,21 +20,22 @@
 </head>
 <body>
   <main class="auth-card">
+    <label class="language-control auth-language-control"><span class="sr-only">Language</span><select id="auth-language-select" aria-label="Choose language"><option value="en">English</option><option value="bn">বাংলা</option></select></label>
     <a class="brand" href="./index.html" style="padding:0;text-decoration:none">
       <span class="brand-mark">M<span>CL</span></span>
       <span><strong>Mamun Cyber Lab</strong><small>PERSONAL WORKSPACE</small></span>
     </a>
-    <h1>Welcome back</h1>
-    <p>Log in to open your Mamun Cyber Lab workspace.</p>
+    <h1 data-auth-i18n="welcome">Welcome back</h1>
+    <p data-auth-i18n="loginIntro">Log in to open your Mamun Cyber Lab workspace.</p>
     <form id="login-form">
-      <label for="email">Email</label><input id="email" type="email" autocomplete="username" required>
-      <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
-      <button class="primary-button" type="submit">Login</button>
+      <label for="email" data-auth-i18n="email">Email</label><input id="email" type="email" autocomplete="username" required>
+      <label for="password" data-auth-i18n="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+      <button class="primary-button" type="submit" data-auth-i18n="login">Login</button>
     </form>
-    <p>New here? <a href="./signup-v2.html">Create an account</a></p>
+    <p><span data-auth-i18n="newHere">New here?</span> <a href="./signup-v2.html" data-auth-i18n="createAccount">Create an account</a></p>
     <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
-    <p class="auth-warning">Local demo only. This account is stored in this browser and is not a secure server account. Do not use a real or reused password.</p>
-    <a class="auth-back" href="./index.html">← Back to workspace</a>
+    <p class="auth-warning" data-auth-i18n="warning">Local demo only. This account is stored in this browser and is not a secure server account. Do not use a real or reused password.</p>
+    <a class="auth-back" href="./index.html" data-auth-i18n="back">← Back to workspace</a>
   </main>
   <script src="./auth-v2.js" defer></script>
   <script src="./auth-pages-v2.js" defer></script>
